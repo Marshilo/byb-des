@@ -188,6 +188,7 @@ export default async (req: Request) => {
     extra = `\nصورة الزبون: ${site}/api/card/${pid}.jpg`
   }
   if (draft?.template) extra += `\nالقالب: ${draft.template}`
+  if ((draft as any)?.brief) extra += `\n\nوصف التصميم المطلوب:\n${String((draft as any).brief).slice(0, 1500)}`
   const files: Links = { jpg: `${site}/api/card/${id}.jpg`, pdf: `${site}/api/card/${id}.pdf`, svg: `${site}/api/card/${id}.svg` }
 
   const [wa] = await Promise.all([
