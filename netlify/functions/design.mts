@@ -21,8 +21,14 @@ SVG RULES:
 - Default story size: viewBox="0 0 900 1600", width="900" height="1600". If the customer asks for an Instagram post or square card use viewBox="0 0 1080 1080" (centre x=540). Always xmlns="http://www.w3.org/2000/svg" and a full background rect.
 - Fonts (already loaded by the page): 'Aref Ruqaa' (bold 700) for the hero name, 'Reem Kufi' for a geometric/kufi alternative, 'Amiri' for Quranic verses and duas, 'IBM Plex Sans Arabic' (300/400) for body lines, 'Montserrat' for Latin with letter-spacing.
 - Arabic text: direction="rtl", text-anchor="middle", x="450". Latin text, numbers, dates and the handle @BYB.DES: direction="ltr" so the @ stays in front. Hero name 120–180px; body 30–36px; Latin 26–30px; handle 22px.
-- Only shapes, paths, gradients, text. No <script>, no <foreignObject>, no <image>, no external links, no event attributes, no CSS @import. Keep the SVG under about 6000 characters.
+- Only shapes, paths, gradients, text, clipPath. No <script>, no <foreignObject>, no external links, no event attributes, no CSS @import. The ONLY <image> allowed is the customer's photo (see PHOTOS). Keep the SVG under about 6000 characters.
 - Never draw real people's faces, logos or brands.
+
+PHOTOS (when the customer attached a photo — you will see it in their message):
+- Place it with exactly ONE element: <image href="{{PHOTO}}" x=".." y=".." width=".." height=".." preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/> — keep href exactly {{PHOTO}}; the studio fills it in. Define the clipPath #ph yourself.
+- Studio ways of using a photo: a graduate or person standing at the bottom-left/bottom-centre, cropped at the waist, about 40–45% of the card height, with the text column above; or a rounded-arch / soft-rounded frame (radius 24–40) centred under the opening line for a baby or couple; or a circle portrait for a small detail. Keep the photo away from the hero name; never put text over a face.
+- Look at the photo: pick the accent from its colours, and if the photo is busy, give it a thin frame and more empty space around it.
+- If there is no photo, never include an <image>.
 
 CONVERSATION:
 - The customer does NOT see the draft. The studio owner receives it privately on WhatsApp, finishes it and agrees the price with the customer. So never say "here is the card"; instead describe in one or two short lines what you prepared (colours, layout, wording), then ask if they want any change, and remind them to press «أرسل طلبي» when they are happy.
@@ -58,7 +64,20 @@ export default async (req: Request, context: Context) => {
   if (!/^[0-9a-f-]{36}$/.test(session)) return Response.json({ error: "bad_request" }, { status: 400 })
   const drafts = getStore("drafts")
   const prev = (await drafts.get(session, { type: "json" })) as { svg?: string } | null
-  const system = prev?.svg ? SYSTEM + "\n\nCURRENT DRAFT SVG:\n" + prev.svg : SYSTEM
+  const photo = (await getStore("photos").get(session)) as string | null
+  let system = SYSTEM + (photo ? "\n\nThe customer HAS attached a photo (shown in their latest message). Include it as described in PHOTOS." : "\n\nThe customer has NOT attached a photo.")
+  if (prev?.svg) system += "\n\nCURRENT DRAFT SVG:\n" + prev.svg
+  const apiMsgs: any[] = msgs.map(m => ({ role: m.role, content: m.content }))
+  if (photo) {
+    const m = photo.match(/^data:(image\/jpeg);base64,(.+)$/)
+    if (m) {
+      const last = apiMsgs[apiMsgs.length - 1]
+      last.content = [
+        { type: "image", source: { type: "base64", media_type: m[1], data: m[2] } },
+        { type: "text", text: String(last.content) },
+      ]
+    }
+  }
 
   let res: Response
   try {
@@ -69,7 +88,7 @@ export default async (req: Request, context: Context) => {
         "x-api-key": key,
         "anthropic-version": "2023-06-01",
       },
-      body: JSON.stringify({ model: MODEL, max_tokens: 4000, system, messages: msgs }),
+      body: JSON.stringify({ model: MODEL, max_tokens: 4000, system, messages: apiMsgs }),
     })
   } catch {
     return Response.json({ error: "upstream" }, { status: 502 })

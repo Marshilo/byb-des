@@ -12,7 +12,7 @@ const clean = (svg: string) =>
   svg
     .replace(/<script[\s\S]*?<\/script>/gi, "")
     .replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, "")
-    .replace(/<image\b[^>]*>/gi, "")
+    .replace(/<image\b[^>]*>/gi, t => (/href\s*=\s*["']\{\{PHOTO\}\}["']/.test(t) ? t : ""))
     .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
     .replace(/(href|xlink:href)\s*=\s*("|')\s*(javascript|data|https?):[^"']*\2/gi, "")
 
@@ -133,7 +133,10 @@ export default async (req: Request) => {
 
   const draft = (await getStore("drafts").get(session, { type: "json" })) as { svg?: string } | null
   if (!draft?.svg) return Response.json({ error: "no_draft" }, { status: 404 })
-  const svg = clean(draft.svg)
+  const photo = (await getStore("photos").get(session)) as string | null
+  // نحط صورة الزبون مكان {{PHOTO}}، أو نشيل عنصر الصورة إذا ما فيه صورة
+  const svg = clean(draft.svg).replace(/<image\b[^>]*\{\{PHOTO\}\}[^>]*>/gi, t =>
+    photo && /^data:image\/jpeg;base64,/.test(photo) ? t.replace("{{PHOTO}}", photo) : "")
 
   let jpg: Uint8Array, pdf: Uint8Array
   try {

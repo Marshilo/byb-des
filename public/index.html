@@ -42,8 +42,7 @@ nav a:not(.btn):hover{color:var(--soft)}
   <a class="logo lat" href="#top">BYB.DES</a>
   <nav>
     <a href="#gallery">التصاميم</a>
-    <a href="#ai">صمّم مع الذكاء الاصطناعي</a>
-    <a href="#custom">اطلب تصميمك</a>
+    <a href="#ai">صمّم مع BYB DES الذكي</a>
     <a href="#how">طريقة الطلب</a>
     <a class="btn main wa" data-msg="السلام عليكم، أبي أطلب تصميم بطاقة" href="#">اطلب الآن</a>
   </nav>
@@ -132,7 +131,7 @@ dialog img{display:block;width:100%;max-height:82vh;object-fit:contain;border-ra
 <style>
 .ai{padding-block:clamp(56px,7vw,96px)}
 .ai .head{margin-bottom:28px}
-.aiw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.aiw{display:flex;flex-direction:column;gap:22px;max-width:860px;margin:0 auto}
 .who{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
 .who h3{font-size:20px;font-weight:500;margin:0}
 .phone{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:8px}
@@ -155,16 +154,45 @@ dialog img{display:block;width:100%;max-height:82vh;object-fit:contain;border-ra
 .ask textarea{flex:1;min-height:52px;max-height:140px;resize:none}
 .ask .btn{min-height:52px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-@media(max-width:860px){.aiw{grid-template-columns:1fr}.chat{height:520px}}
+.ai label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px;color:var(--taupe)}
+.ai input,.ai select,.ai textarea{font:400 16px 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+.who .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.photo{display:flex;align-items:center;gap:10px;padding:0 20px 12px;flex-wrap:wrap}
+.photo label{cursor:pointer;display:inline-flex;flex-direction:row;align-items:center;gap:8px;border:1px dashed var(--taupe);border-radius:999px;min-height:40px;padding:0 16px;font-size:14px;font-weight:500;color:var(--ink)}
+.photo input{position:absolute;width:1px;height:1px;opacity:0;min-height:0;padding:0;border:0}
+.photo img{width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.photo button{border:0;background:none;color:var(--soft);cursor:pointer;font:inherit;font-size:13px;text-decoration:underline;min-height:40px}
+@media(max-width:640px){.chat{height:520px}.who .grid2{grid-template-columns:1fr}}
 </style>
 <section id="ai" class="wrap ai">
   <div class="head">
-    <h2 class="cal">صمّم بطاقتك مع الذكاء الاصطناعي</h2>
-    <p>عبّ بياناتك، واكتب للمصمم الذكي وش تبي. يجهز تصميمك ويوصلنا مباشرة، ونتواصل معك على الواتساب نتفق على التفاصيل والسعر.</p>
+    <h2 class="cal">صمّم بطاقتك مع BYB DES الذكي</h2>
+    <p>سولف مع مصممنا الذكي عن بطاقتك، وبعدها عبّ بياناتك تحت. التصميم يوصلنا مباشرة، ونتواصل معك على الواتساب نتفق على التفاصيل والسعر.</p>
   </div>
   <div class="aiw">
+    <div class="chat">
+      <div class="log" id="log" aria-live="polite">
+        <div class="msg ai">هلا والله 🤍 أنا مصمم BYB DES الذكي. قول لي شو المناسبة، واكتب لي الأسماء بالعربي أو الإنجليزي، والتاريخ، وأي لون وأي عبارة تحبها، وكيف التصميم، ولو حاب نضيف لك صورة في البطاقة. اكتب لنا كل التفاصيل الصغيرة واحنا بنخدمك.</div>
+      </div>
+      <div class="sugg" id="sugg">
+        <button type="button">عقد قران أحمد و آمنة، 13.09.2026</button>
+        <button type="button">دعوة تخرج ماجستير باسم مريم، لون لافندر</button>
+        <button type="button">بطاقة مولود اسمه خالد</button>
+      </div>
+      <div class="photo">
+        <label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>أضف صورة للبطاقة<input type="file" id="photoIn" accept="image/*"></label>
+        <img id="photoThumb" alt="الصورة المضافة" hidden>
+        <button type="button" id="photoDel" hidden>شيل الصورة</button>
+      </div>
+      <form class="ask" id="ask">
+        <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">رسالتك</label>
+        <textarea id="q" placeholder="اكتب طلبك هنا…" rows="1"></textarea>
+        <button class="btn main" id="go" type="submit">أرسل</button>
+      </form>
+    </div>
     <div class="who">
       <h3>بياناتك</h3>
+      <div class="grid2">
       <label>الاسم<input id="cname" autocomplete="name" required></label>
       <div>
         <span style="font-weight:500;font-size:15px;color:var(--taupe)">رقم الواتساب</span>
@@ -177,84 +205,18 @@ dialog img{display:block;width:100%;max-height:82vh;object-fit:contain;border-ra
           <input id="cphone" inputmode="tel" autocomplete="tel-national" placeholder="50 123 4567" aria-label="رقم الواتساب بدون رمز الدولة">
         </div>
       </div>
+      </div>
       <ol class="steps2">
-        <li id="st1"><b>١</b><span>عبّ اسمك ورقمك</span></li>
-        <li id="st2"><b>٢</b><span>اكتب للمصمم الذكي وش تبي، وعدّل لين تقول تمام</span></li>
+        <li id="st2"><b>١</b><span>سولف مع المصمم الذكي فوق، وعدّل لين تقول تمام</span></li>
+        <li id="st1"><b>٢</b><span>عبّ اسمك ورقم الواتساب</span></li>
         <li id="st3"><b>٣</b><span>اضغط «أرسل طلبي» ونتواصل معك</span></li>
       </ol>
       <button class="btn main" id="submitDesign" type="button" disabled>أرسل طلبي لـ BYB.DES</button>
       <p class="status" id="sstatus">التصميم يوصلنا نحن، ونراجعه ونرسله لك بعد ما نتفق.</p>
     </div>
-    <div class="chat">
-      <div class="log" id="log" aria-live="polite">
-        <div class="msg ai">هلا والله 🤍 أنا مصمم BYB.DES الذكي. قول لي وش المناسبة، والأسماء (بالعربي والإنجليزي لو تبي)، والتاريخ، وأي لون أو عبارة تحبها.</div>
-      </div>
-      <div class="sugg" id="sugg">
-        <button type="button">عقد قران أحمد و آمنة، 13.09.2026</button>
-        <button type="button">دعوة تخرج ماجستير باسم مريم، لون لافندر</button>
-        <button type="button">بطاقة مولود اسمه خالد</button>
-      </div>
-      <form class="ask" id="ask">
-        <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">رسالتك</label>
-        <textarea id="q" placeholder="اكتب طلبك هنا…" rows="1"></textarea>
-        <button class="btn main" id="go" type="submit">أرسل</button>
-      </form>
-    </div>
   </div>
   <form name="design-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
     <input name="bot-field"><input name="subject"><input name="name"><input name="phone"><textarea name="details"></textarea><input name="review">
-  </form>
-</section>
-
-<style>
-.custom{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start;padding-block:clamp(56px,7vw,96px)}
-.custom h2{font-size:clamp(38px,5vw,54px);color:var(--taupe);margin-bottom:14px}
-.custom>div>p{color:var(--taupe);margin:0 0 10px}
-form{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px;color:var(--taupe)}
-.full{grid-column:1/-1}
-input,select,textarea{font:400 16px 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
-textarea{min-height:96px;resize:vertical}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.chip{position:relative}
-.chip input{position:absolute;opacity:0;inset:0;min-height:0;margin:0}
-.chip span{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;font-weight:400;color:var(--ink)}
-.chip i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
-.chip input:checked+span{border-color:var(--taupe);background:#fff;box-shadow:inset 0 0 0 1px var(--taupe)}
-.chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
-.note{font-size:14px;color:var(--soft);margin:0}
-@media(max-width:800px){.custom{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:20px}}
-</style>
-<section id="custom" class="wrap custom">
-  <div>
-    <h2 class="cal">اطلب تصميمك الخاص</h2>
-    <p>عبّ التفاصيل، ونصمم لك بطاقة جديدة على ذوقك. لما تضغط «أرسل الطلب» تنفتح محادثة واتساب فيها كل التفاصيل جاهزة.</p>
-    <p class="note">ما يُرسل شي إلا لما تضغط إرسال داخل واتساب.</p>
-  </div>
-  <form id="f" novalidate>
-    <label>نوع المناسبة
-      <select id="occ"><option>عقد قران</option><option>دعوة تخرج</option><option>مولود</option><option>أخرى (سلامة أو غيرها)</option></select>
-    </label>
-    <label>الاسم أو الأسماء
-      <input id="names" placeholder="مثال: أحمد و آمنة" autocomplete="off">
-    </label>
-    <label>الاسم بالإنجليزي (اختياري)
-      <input id="en" placeholder="AHMED | AMNA" autocomplete="off" dir="ltr">
-    </label>
-    <label>التاريخ
-      <input id="date" placeholder="مثال: 13.09.2026" autocomplete="off">
-    </label>
-    <label class="full">المكان والوقت (لو دعوة)
-      <input id="place" placeholder="اسم الصالة، الساعة…" autocomplete="off">
-    </label>
-    <div class="full">
-      <span style="font-weight:500;font-size:15px;color:var(--taupe)">الطابع اللي تحبه</span>
-      <div class="chips" id="moods"></div>
-    </div>
-    <label class="full">عبارة أو دعاء أو أي ملاحظة
-      <textarea id="notes" placeholder="مثال: اللهم بارك لهما وبارك عليهما…"></textarea>
-    </label>
-    <div class="full"><a class="btn main" id="send" href="#" target="_blank" rel="noopener">أرسل الطلب عبر واتساب</a></div>
   </form>
 </section>
 
@@ -344,28 +306,7 @@ footer a{border-bottom:1px solid var(--line)}
   document.getElementById('dlgClose').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
-  const moods = [['هادي (بيج ورمادي)','#D9D2C8'],['أبيض ناعم','#F7F6F3'],['ساتان بني','#7A6F66'],['ورود وألوان مائية','#B9A6D6'],['عنابي','#6E1A1A'],['أخضر زيتي','#5E6B57']];
-  document.getElementById('moods').innerHTML = moods.map(([n, h], i) =>
-    `<label class="chip"><input type="radio" name="mood" value="${n}"${i === 0 ? ' checked' : ''}><span><i style="background:${h}"></i>${n}</span></label>`).join('');
 
-  const val = id => document.getElementById(id).value.trim();
-  const send = document.getElementById('send');
-  const build = () => {
-    const mood = document.querySelector('#moods input:checked');
-    const L = ['السلام عليكم، أبي تصميم بطاقة خاصة:', '• المناسبة: ' + val('occ')];
-    if (val('names')) L.push('• الاسم: ' + val('names'));
-    if (val('en')) L.push('• بالإنجليزي: ' + val('en'));
-    if (val('date')) L.push('• التاريخ: ' + val('date'));
-    if (val('place')) L.push('• المكان والوقت: ' + val('place'));
-    if (mood) L.push('• الطابع: ' + mood.value);
-    if (val('notes')) L.push('• ملاحظات: ' + val('notes'));
-    send.href = wa(L.join('\n'));
-  };
-  const form = document.getElementById('f');
-  form.addEventListener('input', build);
-  form.addEventListener('change', build);
-  form.addEventListener('submit', e => e.preventDefault());
-  build();
 }
 </script>
 <script>
@@ -420,6 +361,35 @@ footer a{border-bottom:1px solid var(--line)}
     }
     busy = false; go.disabled = false;
   };
+
+  // صورة الزبون: نصغّرها في المتصفح ونرفعها للسيرفر
+  const photoIn = document.getElementById('photoIn'), thumb = document.getElementById('photoThumb'), pdel = document.getElementById('photoDel');
+  const shrink = file => new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1200 / Math.max(im.width, im.height));
+      const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      res(c.toDataURL('image/jpeg', 0.85)); URL.revokeObjectURL(im.src);
+    };
+    im.onerror = rej; im.src = URL.createObjectURL(file);
+  });
+  photoIn.addEventListener('change', async () => {
+    const f = photoIn.files && photoIn.files[0]; if (!f) return;
+    try {
+      const data = await shrink(f);
+      const r = await fetch('/api/photo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session, data }) });
+      if (!r.ok) throw 0;
+      thumb.src = data; thumb.hidden = false; pdel.hidden = false;
+      add('ai', 'وصلتني الصورة 🤍 قول لي وين تبيها في البطاقة، أو خلني أختار لها مكان يناسب التصميم.');
+    } catch { add('ai', 'ما قدرت أرفع الصورة، جرب صورة ثانية (JPG أو PNG).'); }
+    photoIn.value = '';
+  });
+  pdel.addEventListener('click', async () => {
+    await fetch('/api/photo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session, remove: true }) }).catch(() => {});
+    thumb.hidden = true; pdel.hidden = true; thumb.removeAttribute('src');
+    add('ai', 'شلت الصورة، والتصميم الجاي بيكون بدونها.');
+  });
 
   ask.addEventListener('submit', e => { e.preventDefault(); send(q.value); });
   q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(q.value); } });
