@@ -32,32 +32,35 @@ async function sendWhatsApp(img: string, name: string, phone: string, details: s
   const tpl = (Netlify.env.get("WA_TEMPLATE") || "").trim()
   const lang = (Netlify.env.get("WA_TEMPLATE_LANG") || "ar").trim()
   const caption = `طلب تصميم جديد 🤍\nالاسم: ${name}\nالرقم: ${phone}\n${details}`
-  const body = tpl
-    ? {
-        messaging_product: "whatsapp", to, type: "template",
-        template: {
-          name: tpl, language: { code: lang },
-          components: [
-            { type: "header", parameters: [{ type: "image", image: { link: img } }] },
-            { type: "body", parameters: [
-              { type: "text", text: oneLine(name, 60) },
-              { type: "text", text: oneLine(phone, 30) },
-              { type: "text", text: oneLine(details, 700) || "—" },
-            ] },
-          ],
-        },
-      }
-    : { messaging_product: "whatsapp", to, type: "image", image: { link: img, caption: caption.slice(0, 1000) } }
-  const r = await fetch(`https://graph.facebook.com/v23.0/${pid}/messages`, {
-    method: "POST",
-    headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-    body: JSON.stringify(body),
-  })
-  if (!r.ok) {
-    console.log("whatsapp error", r.status, (await r.text()).slice(0, 600))
-    return "failed"
+  const send = async (body: unknown) => {
+    const r = await fetch(`https://graph.facebook.com/v23.0/${pid}/messages`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+      body: JSON.stringify(body),
+    })
+    if (!r.ok) console.log("whatsapp error", r.status, (await r.text()).slice(0, 600))
+    return r.ok
   }
-  return "sent"
+  if (tpl) {
+    const ok = await send({
+      messaging_product: "whatsapp", to, type: "template",
+      template: {
+        name: tpl, language: { code: lang },
+        components: [
+          { type: "header", parameters: [{ type: "image", image: { link: img } }] },
+          { type: "body", parameters: [
+            { type: "text", text: oneLine(name, 60) },
+            { type: "text", text: oneLine(phone, 30) },
+            { type: "text", text: oneLine(details, 700) || "—" },
+          ] },
+        ],
+      },
+    })
+    if (ok) return "sent_template"
+  }
+  // بديل: رسالة صورة عادية (تشتغل إذا راسلت رقم البزنس خلال آخر 24 ساعة)
+  const ok = await send({ messaging_product: "whatsapp", to, type: "image", image: { link: img, caption: caption.slice(0, 1000) } })
+  return ok ? "sent_image" : "failed"
 }
 
 export default async (req: Request) => {
