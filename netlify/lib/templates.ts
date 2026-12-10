@@ -104,6 +104,14 @@ export const TEMPLATES: Record<string, Tpl> = {
       { key: "name", x: 540, y: 520, size: 150, font: "ruqaa", maxw: 620, hint: "child's name" },
       { key: "sub", x: 540, y: 648, size: 30, font: "plex", maxw: 380, hint: "بن محمد آل علي" }],
   },
+  baby_lines_sq: {
+    w: 1080, h: 1080, color: "#b0927a",
+    desc: "SQUARE (Instagram post) — white paper with hand-drawn line flowers in soft brown hanging from the top and growing from the bottom, brown text, very elegant and neutral. Good for a newborn boy or girl, or any soft greeting.",
+    slots: [
+      { key: "name", x: 540, y: 470, size: 220, font: "ruqaa", maxw: 620, hint: "name" },
+      { key: "latin", x: 470, y: 655, size: 30, font: "latin", maxw: 300, spacing: 1, hint: "name in Latin, e.g. Khaled" },
+      { key: "sub", x: 540, y: 745, size: 40, font: "plex", maxw: 420, hint: "بن هاشم (stretched with kashida)" }],
+  },
   baby_pink: {
     w: 1080, h: 1080, color: "#c99a9a",
     desc: "SQUARE (Instagram post) — white with pink wildflowers and butterflies along the bottom, dusty-pink text. Good for a newborn girl or a soft greeting (e.g. سلامة, birthday).",
