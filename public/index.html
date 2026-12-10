@@ -92,30 +92,25 @@ nav a:not(.btn):hover{color:var(--soft)}
 .head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:34px}
 .head h2{font-size:clamp(38px,5vw,56px);color:var(--taupe)}
 .head p{margin:0;color:var(--soft)}
-.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
-.tabs button{border:1px solid var(--line);background:transparent;color:var(--taupe);font:400 15px 'IBM Plex Sans Arabic',sans-serif;min-height:44px;padding:0 20px;border-radius:999px;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--taupe);border-color:var(--taupe);color:#fff}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px}
-.card{display:flex;flex-direction:column;gap:10px}
-.card button.open{padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;box-shadow:0 12px 30px rgba(59,54,50,.12)}
-.card img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;transition:transform .4s}
-.card button.open:hover img{transform:scale(1.03)}
-.meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.meta span{font-size:14px;color:var(--soft)}
-.meta a{font-size:14px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--taupe);padding-block:10px 2px}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.cat{display:flex;flex-direction:column;gap:12px}
+.show{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--bg);box-shadow:0 14px 34px rgba(59,54,50,.14);padding:0;border:0;cursor:zoom-in;width:100%}
+.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s ease}
+.show img.on{opacity:1}
+.dots{position:absolute;bottom:10px;inset-inline:0;display:flex;justify-content:center;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.dots i.on{background:#fff}
+.cat h3{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:30px;color:var(--taupe);text-align:center;line-height:1.2}
+.cat .btn{min-height:44px;font-size:15px;align-self:center}
+@media(max-width:1000px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cats{gap:16px}.cat h3{font-size:24px}}
 </style>
 <section id="gallery" class="band"><div class="wrap">
   <div class="head">
     <h2 class="cal">من تصاميمنا</h2>
     <p>اضغط على أي بطاقة عشان تكبّرها، واطلب تصميماً مثلها بأسمائك.</p>
-    <div class="tabs" role="group" aria-label="تصفية التصاميم">
-      <button type="button" data-f="all" aria-pressed="true">الكل</button>
-      <button type="button" data-f="qiran" aria-pressed="false">عقد قران</button>
-      <button type="button" data-f="grad" aria-pressed="false">تخرج</button>
-      <button type="button" data-f="other" aria-pressed="false">مولود وسلامة</button>
-    </div>
   </div>
-  <div class="gal" id="gal"></div>
+  <div class="cats" id="cats"></div>
 </div></section>
 
 <style>
@@ -224,7 +219,7 @@ textarea{min-height:96px;resize:vertical}
   </div>
   <form id="f" novalidate>
     <label>نوع المناسبة
-      <select id="occ"><option>عقد قران</option><option>زفاف</option><option>تخرج</option><option>مولود</option><option>سلامة</option><option>مناسبة أخرى</option></select>
+      <select id="occ"><option>عقد قران</option><option>دعوة تخرج</option><option>مولود</option><option>أخرى (سلامة أو غيرها)</option></select>
     </label>
     <label>الاسم أو الأسماء
       <input id="names" placeholder="مثال: أحمد و آمنة" autocomplete="off">
@@ -298,47 +293,42 @@ footer a{border-bottom:1px solid var(--line)}
   document.getElementById('phoneTxt').textContent = '+' + PHONE;
   document.querySelectorAll('.wa').forEach(a => { a.href = wa(a.dataset.msg); a.target = '_blank'; a.rel = 'noopener'; });
 
-  const designs = [
-    { f:'qiran', file:'qiran-sultan-laila', label:'عقد قران', alt:'بطاقة عقد قران بخط عربي رمادي على خلفية كتان' },
-    { f:'grad', file:'grad-hoor', label:'دعوة تخرج', alt:'دعوة تخرج بزهور اللافندر وتفاصيل الحفل' },
-    { f:'qiran', file:'qiran-khaled-khawla', label:'عقد قران', alt:'بطاقة عقد قران بشعار كوفي على خلفية ساتان' },
-    { f:'grad', file:'grad-alyaa', label:'دعوة تخرج ماجستير', alt:'دعوة تخرج ماجستير بقوس عنابي وزهور حمراء' },
-    { f:'other', file:'baby-khaled', label:'مولود', alt:'بطاقة مولود بخلفية سماء ونهر وحيوانات مرسومة' },
-    { f:'grad', file:'grad-maryam', label:'تخرج ثانوية', alt:'بطاقة تخرج بخط عربي ممدود وقبعات تخرج معلقة' },
-    { f:'qiran', file:'qiran-ahmed-amna', label:'عقد قران', alt:'بطاقة عقد قران بخط عربي رمادي فاتح وظلال' },
-    { f:'grad', file:'grad-military', label:'تخرج عسكري', alt:'دعوة تخرج عسكري برسم خريج بالزي العسكري' },
-    { f:'grad', file:'grad-wadha', label:'تخرج جامعي', alt:'بطاقة تخرج جامعي برسم خريجة أمام مبنى الجامعة' },
-    { f:'other', file:'salama-afra', label:'سلامة', alt:'بطاقة سلامة بعودة من رحلة علاج مع رسم غزال وطائرة' },
-    { f:'other', file:'baby-wadeema', label:'مولودة', alt:'بطاقة مولودة على خلفية عنابية مع ورود بخط أبيض واسم مفرّغ' },
-    { f:'other', file:'baby-khalifa', label:'طلوع مولود', alt:'بطاقة طلوع مولود على خلفية خضراء مع خطوط بيضاء متموجة', sq:true },
-    { f:'other', file:'baby-fouz', label:'مولودة', alt:'بطاقة مولودة باسم وردي وفراشات وزهور مائية', sq:true }
+  const cats = [
+    { name:'عقد قران', items:[['qiran-sultan-laila','بطاقة عقد قران بخط عربي رمادي على خلفية كتان'],['qiran-khaled-khawla','بطاقة عقد قران بشعار كوفي على خلفية ساتان'],['qiran-ahmed-amna','بطاقة عقد قران بخط عربي رمادي فاتح وظلال']] },
+    { name:'دعوة تخرج', items:[['grad-hoor','دعوة تخرج بزهور اللافندر'],['grad-alyaa','دعوة تخرج ماجستير بقوس عنابي وزهور حمراء'],['grad-maryam','بطاقة تخرج بخط ممدود وقبعات تخرج معلقة'],['grad-military','دعوة تخرج عسكري برسم خريج بالزي العسكري'],['grad-wadha','بطاقة تخرج جامعي برسم خريجة']] },
+    { name:'مولود', items:[['baby-wadeema','بطاقة مولودة على خلفية عنابية مع ورود بخط أبيض'],['baby-khaled','بطاقة مولود بخلفية سماء ونهر وحيوانات مرسومة'],['baby-fouz','بطاقة مولودة باسم وردي وفراشات وزهور مائية']] },
+    { name:'أخرى', sub:'سلامة وغيرها', items:[['salama-afra','بطاقة سلامة بعودة من رحلة علاج مع رسم غزال وطائرة']] }
   ];
-
-  const gal = document.getElementById('gal');
-  const dlg = document.getElementById('dlg'), dImg = document.getElementById('dlgImg'), dWa = document.getElementById('dlgWa');
-  const render = f => {
-    gal.innerHTML = designs.map((d, i) => (f === 'all' || d.f === f) ? `
-      <div class="card">
-        <button class="open" type="button" data-i="${i}" aria-label="تكبير: ${d.alt}"><img src="img/${d.file}.webp" alt="${d.alt}" loading="lazy" width="720" height="${d.sq ? 720 : 1280}"${d.sq ? ' style="aspect-ratio:1/1"' : ''}></button>
-        <div class="meta"><span>${d.label}</span><a href="${wa('السلام عليكم، أبي تصميم ' + d.label + ' مثل التصميم: ' + d.file)}" target="_blank" rel="noopener">اطلب مثله</a></div>
-      </div>` : '').join('');
+  const catsEl = document.getElementById('cats');
+  catsEl.innerHTML = cats.map((c, ci) => `
+    <div class="cat">
+      <button class="show" type="button" data-c="${ci}" aria-label="تكبير تصاميم ${c.name}">
+        ${c.items.map(([f, alt], k) => `<img src="img/${f}.webp" alt="${alt}" ${k ? 'loading="lazy"' : ''} class="${k ? '' : 'on'}">`).join('')}
+        ${c.items.length > 1 ? `<span class="dots" aria-hidden="true">${c.items.map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</span>` : ''}
+      </button>
+      <h3>${c.name}</h3>
+      <a class="btn ghost" target="_blank" rel="noopener" href="${wa('السلام عليكم، أبي تصميم ' + c.name)}">اطلب ${c.name === 'أخرى' ? 'تصميماً' : c.name}</a>
+    </div>`).join('');
+  const idx = cats.map(() => 0);
+  const show = (ci, k) => {
+    const box = catsEl.querySelector(`.show[data-c="${ci}"]`);
+    box.querySelectorAll('img').forEach((im, j) => im.classList.toggle('on', j === k));
+    box.querySelectorAll('.dots i').forEach((d, j) => d.classList.toggle('on', j === k));
+    idx[ci] = k;
   };
-  gal.addEventListener('click', e => {
-    const b = e.target.closest('button.open'); if (!b) return;
-    const d = designs[+b.dataset.i];
-    dImg.src = 'img/' + d.file + '.webp'; dImg.alt = d.alt;
-    dWa.href = wa('السلام عليكم، أبي تصميم ' + d.label + ' مثل التصميم: ' + d.file);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still) setInterval(() => cats.forEach((c, ci) => { if (c.items.length > 1) show(ci, (idx[ci] + 1) % c.items.length); }), 3000);
+
+  const dlg = document.getElementById('dlg'), dImg = document.getElementById('dlgImg'), dWa = document.getElementById('dlgWa');
+  catsEl.addEventListener('click', e => {
+    const b = e.target.closest('.show'); if (!b) return;
+    const c = cats[+b.dataset.c], [f, alt] = c.items[idx[+b.dataset.c]];
+    dImg.src = 'img/' + f + '.webp'; dImg.alt = alt;
+    dWa.href = wa('السلام عليكم، أبي تصميم ' + c.name + ' مثل التصميم: ' + f);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   });
   document.getElementById('dlgClose').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-
-  const tabs = document.querySelectorAll('.tabs button');
-  tabs.forEach(b => b.addEventListener('click', () => {
-    tabs.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-    render(b.dataset.f);
-  }));
-  render('all');
 
   const moods = [['هادي (بيج ورمادي)','#D9D2C8'],['أبيض ناعم','#F7F6F3'],['ساتان بني','#7A6F66'],['ورود وألوان مائية','#B9A6D6'],['عنابي','#6E1A1A'],['أخضر زيتي','#5E6B57']];
   document.getElementById('moods').innerHTML = moods.map(([n, h], i) =>
