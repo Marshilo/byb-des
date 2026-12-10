@@ -19,7 +19,7 @@ HOUSE STYLE (follow closely):
 SVG RULES:
 - Default story size: viewBox="0 0 900 1600", width="900" height="1600". If the customer asks for an Instagram post or square card use viewBox="0 0 1080 1080" (centre x=540). Always xmlns="http://www.w3.org/2000/svg" and a full background rect.
 - Fonts (already loaded by the page): 'Aref Ruqaa' (bold 700) for the hero name, 'Reem Kufi' for a geometric/kufi alternative, 'Amiri' for Quranic verses and duas, 'IBM Plex Sans Arabic' (300/400) for body lines, 'Montserrat' for Latin with letter-spacing.
-- Arabic text: direction="rtl", text-anchor="middle", x="450". Hero name 120–180px; body 30–36px; Latin 26–30px; handle 22px.
+- Arabic text: direction="rtl", text-anchor="middle", x="450". Latin text, numbers, dates and the handle @BYB.DES: direction="ltr" so the @ stays in front. Hero name 120–180px; body 30–36px; Latin 26–30px; handle 22px.
 - Only shapes, paths, gradients, text. No <script>, no <foreignObject>, no <image>, no external links, no event attributes, no CSS @import. Keep the SVG under about 6000 characters.
 - Never draw real people's faces, logos or brands.
 
