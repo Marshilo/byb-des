@@ -37,7 +37,7 @@ const MAX_CHARS = 9000
 
 export default async (req: Request, context: Context) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 })
-  const key = Netlify.env.get("ANTHROPIC_API_KEY")
+  const key = (Netlify.env.get("ANTHROPIC_API_KEY") || "").trim().replace(/^["']|["']$/g, "")
   if (!key) return Response.json({ error: "not_configured" }, { status: 503 })
 
   let body: { messages?: { role: string; content: string }[] }
