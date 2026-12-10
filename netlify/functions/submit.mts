@@ -5,6 +5,7 @@ import jpeg from "jpeg-js"
 import { PDFDocument } from "pdf-lib"
 import { existsSync, readdirSync } from "node:fs"
 import { join } from "node:path"
+import { compose, bgDataUri, TEMPLATES, type Draft } from "../lib/templates.ts"
 
 // يحوّل مسودة الزبون لملفات JPG و PDF و SVG ويرسلها لصاحب المتجر (واتساب + إيميل)
 
@@ -131,12 +132,18 @@ export default async (req: Request) => {
   }
   const phone = `${cc.startsWith("+") ? cc : "+" + cc} ${num}`
 
-  const draft = (await getStore("drafts").get(session, { type: "json" })) as { svg?: string } | null
-  if (!draft?.svg) return Response.json({ error: "no_draft" }, { status: 404 })
+  const draft = (await getStore("drafts").get(session, { type: "json" })) as (Partial<Draft> & { svg?: string }) | null
   const photo = (await getStore("photos").get(session)) as string | null
-  // نحط صورة الزبون مكان {{PHOTO}}، أو نشيل عنصر الصورة إذا ما فيه صورة
-  const svg = clean(draft.svg).replace(/<image\b[^>]*\{\{PHOTO\}\}[^>]*>/gi, t =>
-    photo && /^data:image\/jpeg;base64,/.test(photo) ? t.replace("{{PHOTO}}", photo) : "")
+  const goodPhoto = photo && /^data:image\/jpeg;base64,/.test(photo) ? photo : null
+  let svg = ""
+  if (draft?.template && TEMPLATES[draft.template]) {
+    const bg = bgDataUri(draft.template)
+    if (!bg) return Response.json({ error: "render" }, { status: 500 })
+    svg = compose({ template: draft.template, fields: draft.fields || {}, color: draft.color }, bg, goodPhoto)
+  } else if (draft?.svg) {
+    // مسودات قديمة قبل نظام القوالب
+    svg = clean(draft.svg).replace(/<image\b[^>]*\{\{PHOTO\}\}[^>]*>/gi, t => (goodPhoto ? t.replace("{{PHOTO}}", goodPhoto) : ""))
+  } else return Response.json({ error: "no_draft" }, { status: 404 })
 
   let jpg: Uint8Array, pdf: Uint8Array
   try {
@@ -174,17 +181,24 @@ export default async (req: Request) => {
     store.set(`${id}.svg`, new Blob([svg], { type: "image/svg+xml" }), { metadata: meta }),
   ])
   const site = Netlify.env.get("URL") || "https://bybdes.netlify.app"
+  let extra = ""
+  if (goodPhoto && !(draft?.template && TEMPLATES[draft.template]?.photo)) {
+    const pid = crypto.randomUUID()
+    await store.set(`${pid}.jpg`, new Blob([Buffer.from(goodPhoto.split(",")[1], "base64")], { type: "image/jpeg" }), { metadata: meta })
+    extra = `\nصورة الزبون: ${site}/api/card/${pid}.jpg`
+  }
+  if (draft?.template) extra += `\nالقالب: ${draft.template}`
   const files: Links = { jpg: `${site}/api/card/${id}.jpg`, pdf: `${site}/api/card/${id}.pdf`, svg: `${site}/api/card/${id}.svg` }
 
   const [wa] = await Promise.all([
-    sendWhatsApp(files, name, phone, details).catch(e => { console.log("whatsapp throw", String(e)); return "failed" }),
+    sendWhatsApp(files, name, phone, details + extra).catch(e => { console.log("whatsapp throw", String(e)); return "failed" }),
     fetch(`${site}/`, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
         "form-name": "design-request", "bot-field": "",
         subject: `طلب تصميم جديد من ${name}`,
-        name, phone, details,
+        name, phone, details: details + extra,
         review: `JPG: ${files.jpg}\nPDF: ${files.pdf}\nCanva (SVG): ${files.svg}`,
       }).toString(),
     }).catch(e => console.log("form throw", String(e))),

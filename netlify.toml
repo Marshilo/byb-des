@@ -4,4 +4,4 @@
 
 [functions]
   external_node_modules = ["@resvg/resvg-js"]
-  included_files = ["fonts/**"]
+  included_files = ["fonts/**", "templates/**"]
