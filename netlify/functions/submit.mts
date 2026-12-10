@@ -32,13 +32,31 @@ async function sendWhatsApp(img: string, name: string, phone: string, details: s
   const tpl = (Netlify.env.get("WA_TEMPLATE") || "").trim()
   const lang = (Netlify.env.get("WA_TEMPLATE_LANG") || "ar").trim()
   const caption = `طلب تصميم جديد 🤍\nالاسم: ${name}\nالرقم: ${phone}\n${details}`
-  const send = async (body: unknown) => {
+  let registered = false
+  const send = async (body: unknown): Promise<boolean> => {
     const r = await fetch(`https://graph.facebook.com/v23.0/${pid}/messages`, {
       method: "POST",
       headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
       body: JSON.stringify(body),
     })
-    if (!r.ok) console.log("whatsapp error", r.status, (await r.text()).slice(0, 600))
+    if (!r.ok) {
+      const t = await r.text()
+      console.log("whatsapp error", r.status, t.slice(0, 600))
+      // الرقم مب مسجّل: نسجله مرة وحدة بالـ PIN ونعيد المحاولة
+      if (t.includes("133010") && !registered) {
+        registered = true
+        const pin = (Netlify.env.get("WA_PIN") || "").trim()
+        if (pin) {
+          const rr = await fetch(`https://graph.facebook.com/v23.0/${pid}/register`, {
+            method: "POST",
+            headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+            body: JSON.stringify({ messaging_product: "whatsapp", pin }),
+          })
+          console.log("whatsapp register", rr.status, (await rr.text()).slice(0, 300))
+          if (rr.ok) return send(body)
+        }
+      }
+    }
     return r.ok
   }
   if (tpl) {
