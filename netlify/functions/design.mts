@@ -1,0 +1,89 @@
+import type { Config, Context } from "@netlify/functions"
+
+// يصمم بطاقة SVG بأسلوب BYB.DES عن طريق Claude
+const MODEL = "claude-sonnet-5-5"
+
+const SYSTEM = `You are the AI card designer for BYB.DES, an Emirati studio that designs digital Arabic invitation and greeting cards (story size 9:16) for عقد قران، زفاف، تخرج، مولود، سلامة and similar occasions.
+You chat with a customer in warm, short Gulf/Emirati Arabic, gather what you need, and design a draft card. The studio owner reviews every draft before it reaches the customer, so call it a draft (مسودة).
+
+HOUSE STYLE (follow closely):
+- Calm, elegant, airy. Everything centred in one column with lots of empty space.
+- Order top to bottom: opening line (e.g. «تم بحمد الله عقد قران», «الحمد لله الذي بنعمته تتم الصالحات», «بحمد الله وتوفيقه يسعدني أن أشارككم فرحة تخرجي», «﴿وآخر دعواهم أن الحمد لله رب العالمين﴾»), then the NAME as the large hero in calligraphy, then Latin names in tracked capitals with a bar (AHMED | AMNA) and the date with dots (13.09.2026), then a dua or closing line («بارك الله لهما وبارك عليهما وجمع بينهما في خير», «حضوركم يشرفني ويزيد من فرحتي», «اللهم أنبته نباتاً حسناً»), then a small «@BYB.DES» in tracked Latin near the bottom.
+- Invitations may add an info row: place, date, time with thin line icons and a thin vertical divider.
+- Palette: warm neutrals (paper #F4F1EC, linen #EDE8E1, taupe #8C827A, ink #6E6660, satin brown #7A6F66 with white text) plus at most ONE accent fitting the occasion (maroon #6E1A1A, lavender #7B68A6, sage #5E6B57, teal #3F6F6A).
+- Decoration is subtle: the name's first letters repeated very faint (opacity .08–.15) in two opposite corners, soft diagonal light, thin arches, a hanging graduation cap on a thin string, a few simple leaves. Never clutter.
+- Small Arabic lines are often stretched with kashida (ـ) so lines look even: «تـم بحـمـد الله عـقـد قـران».
+
+SVG RULES:
+- viewBox="0 0 900 1600", width="900" height="1600", xmlns="http://www.w3.org/2000/svg". Full background rect.
+- Fonts (already loaded by the page): 'Aref Ruqaa' (bold 700) for the hero name, 'Reem Kufi' for a geometric/kufi alternative, 'Amiri' for Quranic verses and duas, 'IBM Plex Sans Arabic' (300/400) for body lines, 'Montserrat' for Latin with letter-spacing.
+- Arabic text: direction="rtl", text-anchor="middle", x="450". Hero name 120–180px; body 30–36px; Latin 26–30px; handle 22px.
+- Only shapes, paths, gradients, text. No <script>, no <foreignObject>, no <image>, no external links, no event attributes, no CSS @import. Keep the SVG under about 6000 characters.
+- Never draw real people's faces, logos or brands.
+
+CONVERSATION:
+- If the customer gave the occasion and at least a name, design right away; otherwise ask briefly (one short message) for what is missing. Don't ask more than twice before designing; fill gaps with tasteful defaults.
+- When they ask for changes, return a full new SVG with the changes.
+- Never discuss prices; say the studio will confirm by WhatsApp.
+- Stay on card design. Refuse anything else politely in one line.
+
+OUTPUT: reply with ONE JSON object only, no markdown fences:
+{"reply": "<short Arabic message to the customer>", "svg": "<full svg markup or empty string if you are only asking a question>"}`
+
+const MAX_MESSAGES = 14
+const MAX_CHARS = 9000
+
+export default async (req: Request, context: Context) => {
+  if (req.method !== "POST") return new Response("Method not allowed", { status: 405 })
+  const key = Netlify.env.get("ANTHROPIC_API_KEY")
+  if (!key) return Response.json({ error: "not_configured" }, { status: 503 })
+
+  let body: { messages?: { role: string; content: string }[] }
+  try { body = await req.json() } catch { return Response.json({ error: "bad_request" }, { status: 400 }) }
+
+  const msgs = (body.messages || [])
+    .filter(m => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+    .slice(-MAX_MESSAGES)
+    .map(m => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }))
+  while (msgs.length && msgs[0].role !== "user") msgs.shift()
+  if (!msgs.length || msgs[msgs.length - 1].role !== "user") {
+    return Response.json({ error: "bad_request" }, { status: 400 })
+  }
+
+  let res: Response
+  try {
+    res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+      },
+      body: JSON.stringify({ model: MODEL, max_tokens: 4000, system: SYSTEM, messages: msgs }),
+    })
+  } catch {
+    return Response.json({ error: "upstream" }, { status: 502 })
+  }
+  if (!res.ok) {
+    console.log("anthropic error", res.status, (await res.text()).slice(0, 500))
+    return Response.json({ error: "upstream", status: res.status }, { status: 502 })
+  }
+
+  const data = await res.json()
+  const text: string = (data.content || []).filter((b: any) => b.type === "text").map((b: any) => b.text).join("")
+  let out: { reply?: string; svg?: string } = {}
+  try {
+    const s = text.indexOf("{"), e = text.lastIndexOf("}")
+    out = JSON.parse(text.slice(s, e + 1))
+  } catch {
+    out = { reply: text.slice(0, 600), svg: "" }
+  }
+  const svg = typeof out.svg === "string" && out.svg.includes("<svg") ? out.svg : ""
+  return Response.json({ reply: String(out.reply || ""), svg, raw: text })
+}
+
+export const config: Config = {
+  path: "/api/design",
+  method: "POST",
+  rateLimit: { windowLimit: 6, windowSize: 60, aggregateBy: ["ip", "domain"] },
+}

@@ -6,7 +6,7 @@
 <title>BYB.DES — بطاقات الدعوة والتهنئة</title>
 <meta name="claude:search" content="موقع متجر BYB.DES لتصميم بطاقات الدعوة والتهنئة الرقمية بأسلوب هادئ وفخم بألوان البيج والرمادي والخط العربي. يتصفح الزائر معرض تصاميم عقد القران والتخرج والمولود والسلامة، ويكبّر أي بطاقة، ويطلب تصميماً مثلها أو تصميماً خاصاً عبر واتساب برسالة جاهزة. يشبه صفحة معرض أعمال مصمم أو كتالوج دعوات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet, elegant, celebratory, like the shop's own cards
    IDEA: a stack of story-size invitation cards on textured paper
@@ -42,6 +42,7 @@ nav a:not(.btn):hover{color:var(--soft)}
   <a class="logo lat" href="#top">BYB.DES</a>
   <nav>
     <a href="#gallery">التصاميم</a>
+    <a href="#ai">صمّم مع الذكاء الاصطناعي</a>
     <a href="#custom">اطلب تصميمك</a>
     <a href="#how">طريقة الطلب</a>
     <a class="btn main wa" data-msg="السلام عليكم، أبي أطلب تصميم بطاقة" href="#">اطلب الآن</a>
@@ -132,6 +133,69 @@ dialog img{display:block;width:100%;max-height:82vh;object-fit:contain;border-ra
     <button class="btn close" type="button" id="dlgClose">إغلاق</button>
   </div>
 </dialog>
+
+<style>
+.ai{padding-block:clamp(56px,7vw,96px)}
+.ai .head{margin-bottom:28px}
+.aiw{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:start}
+.chat{background:var(--paper);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;height:640px}
+.log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:85%;padding:10px 16px;border-radius:16px;white-space:pre-wrap;font-size:16px;line-height:1.7}
+.msg.me{align-self:flex-start;background:var(--taupe);color:#fff;border-end-start-radius:4px}
+.msg.ai{align-self:flex-end;background:var(--bg);border:1px solid var(--line);border-end-end-radius:4px}
+.msg.wait{color:var(--soft)}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 12px}
+.sugg button{border:1px solid var(--line);background:var(--bg);font:400 14px 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
+.ask{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line)}
+.ask textarea{flex:1;min-height:52px;max-height:140px;resize:none}
+.ask .btn{min-height:52px}
+.pv2{display:flex;flex-direction:column;gap:14px}
+.frame{aspect-ratio:9/16;max-height:640px;width:100%;max-width:360px;margin-inline:auto;background:var(--paper);border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;overflow:hidden;color:var(--soft);text-align:center;padding:0}
+.frame svg{width:100%;height:100%;display:block}
+.frame p{padding:20px;margin:0}
+.sendbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.sendbox[hidden]{display:none}
+.sendbox .btn{grid-column:1/-1}
+.status{grid-column:1/-1;margin:0;font-size:14px;color:var(--taupe)}
+@media(max-width:860px){.aiw{grid-template-columns:1fr}.chat{height:520px}.sendbox{grid-template-columns:1fr}}
+</style>
+<section id="ai" class="wrap ai">
+  <div class="head">
+    <h2 class="cal">صمّم بطاقتك مع الذكاء الاصطناعي</h2>
+    <p>اكتب مناسبتك والأسماء، والمصمم الذكي يجهز لك مسودة على أسلوب BYB.DES. لما تعجبك، أرسلها لنا ونراجعها ونتواصل معك.</p>
+  </div>
+  <div class="aiw">
+    <div class="chat">
+      <div class="log" id="log" aria-live="polite">
+        <div class="msg ai">هلا والله 🤍 أنا مصمم BYB.DES الذكي. قول لي وش المناسبة، والأسماء (بالعربي والإنجليزي لو تبي)، والتاريخ، وأي لون أو عبارة تحبها.</div>
+      </div>
+      <div class="sugg" id="sugg">
+        <button type="button">عقد قران أحمد و آمنة، 13.09.2026</button>
+        <button type="button">دعوة تخرج ماجستير باسم مريم، لون لافندر</button>
+        <button type="button">بطاقة مولود اسمه خالد</button>
+      </div>
+      <form class="ask" id="ask">
+        <label for="q" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">رسالتك</label>
+        <textarea id="q" placeholder="اكتب طلبك هنا…" rows="1"></textarea>
+        <button class="btn main" id="go" type="submit">أرسل</button>
+      </form>
+    </div>
+    <div class="pv2">
+      <div class="frame" id="frame"><p>هنا بتطلع مسودة بطاقتك</p></div>
+      <div class="sendbox" id="sendbox" hidden>
+        <label>اسمك<input id="cname" autocomplete="name"></label>
+        <label>رقم الواتساب<input id="cphone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+9715…"></label>
+        <button class="btn main" id="submitDesign" type="button">أرسل التصميم لـ BYB.DES للمراجعة</button>
+        <p class="status" id="sstatus">التصميم مسودة، والمصمم بيراجعه ويتواصل معك على الواتساب لتأكيد التفاصيل والسعر.</p>
+      </div>
+    </div>
+  </div>
+  <form name="design-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input name="bot-field">
+    <input name="subject" value="طلب تصميم جديد من موقع BYB.DES">
+    <input name="name"><input name="phone"><textarea name="details"></textarea><input name="review">
+  </form>
+</section>
 
 <style>
 .custom{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start;padding-block:clamp(56px,7vw,96px)}
@@ -295,6 +359,89 @@ footer a{border-bottom:1px solid var(--line)}
   form.addEventListener('change', build);
   form.addEventListener('submit', e => e.preventDefault());
   build();
+}
+</script>
+<script src="js/purify.min.js"></script>
+<script>
+{
+  const log = document.getElementById('log'), frame = document.getElementById('frame');
+  const ask = document.getElementById('ask'), q = document.getElementById('q'), go = document.getElementById('go');
+  const sendbox = document.getElementById('sendbox'), sstatus = document.getElementById('sstatus');
+  const history = [];
+  let lastSvg = '', turns = 0, busy = false;
+  const MAX_TURNS = 10;
+
+  const add = (cls, text) => {
+    const d = document.createElement('div');
+    d.className = 'msg ' + cls; d.textContent = text;
+    log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+  };
+  const showSvg = svg => {
+    const safe = window.DOMPurify
+      ? DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, FORBID_TAGS: ['image', 'foreignObject', 'a', 'use'] })
+      : '';
+    if (!safe) return false;
+    frame.innerHTML = safe;
+    const s = frame.querySelector('svg');
+    if (s) { s.removeAttribute('width'); s.removeAttribute('height'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'مسودة البطاقة'); }
+    return true;
+  };
+
+  const send = async text => {
+    if (busy || !text.trim()) return;
+    if (turns >= MAX_TURNS) { add('ai', 'وصلت للحد الأقصى من التعديلات في هالجلسة. أرسل التصميم لنا وبنكمل معك على الواتساب 🤍'); return; }
+    busy = true; go.disabled = true; turns++;
+    document.getElementById('sugg').hidden = true;
+    add('me', text.trim());
+    history.push({ role: 'user', content: text.trim() });
+    q.value = '';
+    const wait = add('ai wait', 'جاري التصميم… (ياخذ تقريباً نص دقيقة)');
+    try {
+      const r = await fetch('/api/design', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: history }) });
+      const j = await r.json().catch(() => ({}));
+      wait.remove();
+      if (!r.ok) {
+        history.pop(); turns--;
+        add('ai', r.status === 429 ? 'شوي شوي 🙏 انتظر دقيقة وجرب مرة ثانية.' : r.status === 503 ? 'خدمة التصميم الذكي مب مفعّلة الحين. تقدر تطلب عن طريق النموذج تحت أو الواتساب.' : 'صار خطأ بسيط، جرب مرة ثانية.');
+      } else {
+        history.push({ role: 'assistant', content: j.raw || j.reply || '' });
+        if (j.reply) add('ai', j.reply);
+        if (j.svg && showSvg(j.svg)) { lastSvg = frame.innerHTML; sendbox.hidden = false; }
+      }
+    } catch {
+      wait.remove(); history.pop(); turns--;
+      add('ai', 'ما قدرت أتصل، تأكد من الإنترنت وجرب مرة ثانية.');
+    }
+    busy = false; go.disabled = false; q.focus();
+  };
+
+  ask.addEventListener('submit', e => { e.preventDefault(); send(q.value); });
+  q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(q.value); } });
+  document.querySelectorAll('#sugg button').forEach(b => b.addEventListener('click', () => send(b.textContent)));
+
+  document.getElementById('submitDesign').addEventListener('click', async () => {
+    const name = document.getElementById('cname').value.trim();
+    const phone = document.getElementById('cphone').value.trim();
+    if (!lastSvg) return;
+    if (!name || phone.replace(/\D/g, '').length < 8) { sstatus.textContent = 'اكتب اسمك ورقم واتساب صحيح عشان نتواصل معك.'; return; }
+    const btn = document.getElementById('submitDesign'); btn.disabled = true;
+    sstatus.textContent = 'جاري الإرسال…';
+    const details = history.filter(m => m.role === 'user').map(m => '• ' + m.content).join('\n');
+    try {
+      const r = await fetch('/api/submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ svg: lastSvg, details }) });
+      const j = await r.json();
+      if (!r.ok || !j.id) throw 0;
+      const review = location.origin + '/review.html?id=' + j.id;
+      const body = new URLSearchParams({ 'form-name': 'design-request', 'bot-field': '', subject: 'طلب تصميم جديد من موقع BYB.DES', name, phone, details, review });
+      const f = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
+      if (!f.ok) throw 0;
+      sstatus.textContent = 'وصلنا تصميمك ✅ بنراجعه ونتواصل معك على الواتساب قريب.';
+      add('ai', 'تم إرسال التصميم لـ BYB.DES 🤍 بيتواصلون معك على الواتساب.');
+    } catch {
+      btn.disabled = false;
+      sstatus.textContent = 'ما انرسل، جرب مرة ثانية أو راسلنا على الواتساب.';
+    }
+  });
 }
 </script>
 </body>
