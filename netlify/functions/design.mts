@@ -1,4 +1,5 @@
 import type { Config, Context } from "@netlify/functions"
+import { getStore } from "@netlify/blobs"
 
 // يصمم بطاقة SVG بأسلوب BYB.DES عن طريق Claude
 const MODEL = "claude-sonnet-5-5"
@@ -24,9 +25,10 @@ SVG RULES:
 - Never draw real people's faces, logos or brands.
 
 CONVERSATION:
+- The customer does NOT see the draft. The studio owner receives it privately on WhatsApp, finishes it and agrees the price with the customer. So never say "here is the card"; instead describe in one or two short lines what you prepared (colours, layout, wording), then ask if they want any change, and remind them to press «أرسل طلبي» when they are happy.
 - If the customer gave the occasion and at least a name, design right away; otherwise ask briefly (one short message) for what is missing. Don't ask more than twice before designing; fill gaps with tasteful defaults.
-- When they ask for changes, return a full new SVG with the changes.
-- Never discuss prices; say the studio will confirm by WhatsApp.
+- When they ask for changes, return a full new SVG based on the CURRENT DRAFT below.
+- Never discuss prices; say the studio will confirm on WhatsApp.
 - Stay on card design. Refuse anything else politely in one line.
 
 OUTPUT: reply with ONE JSON object only, no markdown fences:
@@ -40,7 +42,7 @@ export default async (req: Request, context: Context) => {
   const key = (Netlify.env.get("ANTHROPIC_API_KEY") || "").trim().replace(/^["']|["']$/g, "")
   if (!key) return Response.json({ error: "not_configured" }, { status: 503 })
 
-  let body: { messages?: { role: string; content: string }[] }
+  let body: { session?: string; messages?: { role: string; content: string }[] }
   try { body = await req.json() } catch { return Response.json({ error: "bad_request" }, { status: 400 }) }
 
   const msgs = (body.messages || [])
@@ -52,6 +54,12 @@ export default async (req: Request, context: Context) => {
     return Response.json({ error: "bad_request" }, { status: 400 })
   }
 
+  const session = String(body.session || "")
+  if (!/^[0-9a-f-]{36}$/.test(session)) return Response.json({ error: "bad_request" }, { status: 400 })
+  const drafts = getStore("drafts")
+  const prev = (await drafts.get(session, { type: "json" })) as { svg?: string } | null
+  const system = prev?.svg ? SYSTEM + "\n\nCURRENT DRAFT SVG:\n" + prev.svg : SYSTEM
+
   let res: Response
   try {
     res = await fetch("https://api.anthropic.com/v1/messages", {
@@ -61,7 +69,7 @@ export default async (req: Request, context: Context) => {
         "x-api-key": key,
         "anthropic-version": "2023-06-01",
       },
-      body: JSON.stringify({ model: MODEL, max_tokens: 4000, system: SYSTEM, messages: msgs }),
+      body: JSON.stringify({ model: MODEL, max_tokens: 4000, system, messages: msgs }),
     })
   } catch {
     return Response.json({ error: "upstream" }, { status: 502 })
@@ -81,7 +89,8 @@ export default async (req: Request, context: Context) => {
     out = { reply: text.slice(0, 600), svg: "" }
   }
   const svg = typeof out.svg === "string" && out.svg.includes("<svg") ? out.svg : ""
-  return Response.json({ reply: String(out.reply || ""), svg, raw: text })
+  if (svg) await drafts.setJSON(session, { svg, updated: new Date().toISOString() })
+  return Response.json({ reply: String(out.reply || ""), ready: Boolean(svg || prev?.svg) })
 }
 
 export const config: Config = {

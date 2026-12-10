@@ -132,8 +132,17 @@ dialog img{display:block;width:100%;max-height:82vh;object-fit:contain;border-ra
 <style>
 .ai{padding-block:clamp(56px,7vw,96px)}
 .ai .head{margin-bottom:28px}
-.aiw{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:start}
-.chat{background:var(--paper);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;height:640px}
+.aiw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.who{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.who h3{font-size:20px;font-weight:500;margin:0}
+.phone{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:8px}
+.phone select,.phone input{width:100%}
+.steps2{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--taupe)}
+.steps2 li{display:flex;gap:10px;align-items:flex-start}
+.steps2 b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-weight:500;font-size:13px}
+.steps2 li.done b{background:var(--taupe);color:#fff;border-color:var(--taupe)}
+.status{margin:0;font-size:14px;color:var(--taupe)}
+.chat{background:var(--paper);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;height:600px}
 .log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
 .msg{max-width:85%;padding:10px 16px;border-radius:16px;white-space:pre-wrap;font-size:16px;line-height:1.7}
 .msg.me{align-self:flex-start;background:var(--taupe);color:#fff;border-end-start-radius:4px}
@@ -145,22 +154,37 @@ dialog img{display:block;width:100%;max-height:82vh;object-fit:contain;border-ra
 .ask{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line)}
 .ask textarea{flex:1;min-height:52px;max-height:140px;resize:none}
 .ask .btn{min-height:52px}
-.pv2{display:flex;flex-direction:column;gap:14px}
-.frame{aspect-ratio:9/16;max-height:640px;width:100%;max-width:360px;margin-inline:auto;background:var(--paper);border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;overflow:hidden;color:var(--soft);text-align:center;padding:0}
-.frame svg{width:100%;height:100%;display:block}
-.frame p{padding:20px;margin:0}
-.sendbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.sendbox[hidden]{display:none}
-.sendbox .btn{grid-column:1/-1}
-.status{grid-column:1/-1;margin:0;font-size:14px;color:var(--taupe)}
-@media(max-width:860px){.aiw{grid-template-columns:1fr}.chat{height:520px}.sendbox{grid-template-columns:1fr}}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:860px){.aiw{grid-template-columns:1fr}.chat{height:520px}}
 </style>
 <section id="ai" class="wrap ai">
   <div class="head">
     <h2 class="cal">صمّم بطاقتك مع الذكاء الاصطناعي</h2>
-    <p>اكتب مناسبتك والأسماء، والمصمم الذكي يجهز لك مسودة على أسلوب BYB.DES. لما تعجبك، أرسلها لنا ونراجعها ونتواصل معك.</p>
+    <p>عبّ بياناتك، واكتب للمصمم الذكي وش تبي. يجهز تصميمك ويوصلنا مباشرة، ونتواصل معك على الواتساب نتفق على التفاصيل والسعر.</p>
   </div>
   <div class="aiw">
+    <div class="who">
+      <h3>بياناتك</h3>
+      <label>الاسم<input id="cname" autocomplete="name" required></label>
+      <div>
+        <span style="font-weight:500;font-size:15px;color:var(--taupe)">رقم الواتساب</span>
+        <div class="phone" dir="ltr" style="margin-top:6px">
+          <select id="cc" aria-label="رمز الدولة">
+            <option value="+971">🇦🇪 +971</option><option value="+966">🇸🇦 +966</option><option value="+965">🇰🇼 +965</option>
+            <option value="+974">🇶🇦 +974</option><option value="+973">🇧🇭 +973</option><option value="+968">🇴🇲 +968</option>
+            <option value="+962">🇯🇴 +962</option><option value="+20">🇪🇬 +20</option><option value="+44">🇬🇧 +44</option><option value="+1">🇺🇸 +1</option>
+          </select>
+          <input id="cphone" inputmode="tel" autocomplete="tel-national" placeholder="50 123 4567" aria-label="رقم الواتساب بدون رمز الدولة">
+        </div>
+      </div>
+      <ol class="steps2">
+        <li id="st1"><b>١</b><span>عبّ اسمك ورقمك</span></li>
+        <li id="st2"><b>٢</b><span>اكتب للمصمم الذكي وش تبي، وعدّل لين تقول تمام</span></li>
+        <li id="st3"><b>٣</b><span>اضغط «أرسل طلبي» ونتواصل معك</span></li>
+      </ol>
+      <button class="btn main" id="submitDesign" type="button" disabled>أرسل طلبي لـ BYB.DES</button>
+      <p class="status" id="sstatus">التصميم يوصلنا نحن، ونراجعه ونرسله لك بعد ما نتفق.</p>
+    </div>
     <div class="chat">
       <div class="log" id="log" aria-live="polite">
         <div class="msg ai">هلا والله 🤍 أنا مصمم BYB.DES الذكي. قول لي وش المناسبة، والأسماء (بالعربي والإنجليزي لو تبي)، والتاريخ، وأي لون أو عبارة تحبها.</div>
@@ -171,25 +195,14 @@ dialog img{display:block;width:100%;max-height:82vh;object-fit:contain;border-ra
         <button type="button">بطاقة مولود اسمه خالد</button>
       </div>
       <form class="ask" id="ask">
-        <label for="q" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">رسالتك</label>
+        <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">رسالتك</label>
         <textarea id="q" placeholder="اكتب طلبك هنا…" rows="1"></textarea>
         <button class="btn main" id="go" type="submit">أرسل</button>
       </form>
     </div>
-    <div class="pv2">
-      <div class="frame" id="frame"><p>هنا بتطلع مسودة بطاقتك</p></div>
-      <div class="sendbox" id="sendbox" hidden>
-        <label>اسمك<input id="cname" autocomplete="name"></label>
-        <label>رقم الواتساب<input id="cphone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+9715…"></label>
-        <button class="btn main" id="submitDesign" type="button">أرسل التصميم لـ BYB.DES للمراجعة</button>
-        <p class="status" id="sstatus">التصميم مسودة، والمصمم بيراجعه ويتواصل معك على الواتساب لتأكيد التفاصيل والسعر.</p>
-      </div>
-    </div>
   </div>
   <form name="design-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
-    <input name="bot-field">
-    <input name="subject" value="طلب تصميم جديد من موقع BYB.DES">
-    <input name="name"><input name="phone"><textarea name="details"></textarea><input name="review">
+    <input name="bot-field"><input name="subject"><input name="name"><input name="phone"><textarea name="details"></textarea><input name="review">
   </form>
 </section>
 
@@ -355,14 +368,14 @@ footer a{border-bottom:1px solid var(--line)}
   build();
 }
 </script>
-<script src="js/purify.min.js"></script>
 <script>
 {
-  const log = document.getElementById('log'), frame = document.getElementById('frame');
-  const ask = document.getElementById('ask'), q = document.getElementById('q'), go = document.getElementById('go');
-  const sendbox = document.getElementById('sendbox'), sstatus = document.getElementById('sstatus');
+  const log = document.getElementById('log'), ask = document.getElementById('ask'), q = document.getElementById('q'), go = document.getElementById('go');
+  const sbtn = document.getElementById('submitDesign'), sstatus = document.getElementById('sstatus');
+  const nameI = document.getElementById('cname'), ccI = document.getElementById('cc'), phoneI = document.getElementById('cphone');
+  const session = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => (Math.random() * 16 | 0).toString(16)));
   const history = [];
-  let lastSvg = '', turns = 0, busy = false;
+  let ready = false, sent = false, turns = 0, busy = false;
   const MAX_TURNS = 10;
 
   const add = (cls, text) => {
@@ -370,72 +383,67 @@ footer a{border-bottom:1px solid var(--line)}
     d.className = 'msg ' + cls; d.textContent = text;
     log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
   };
-  const showSvg = svg => {
-    const safe = window.DOMPurify
-      ? DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, FORBID_TAGS: ['image', 'foreignObject', 'a', 'use'] })
-      : '';
-    if (!safe) return false;
-    frame.innerHTML = safe;
-    const s = frame.querySelector('svg');
-    if (s) { s.removeAttribute('width'); s.removeAttribute('height'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'مسودة البطاقة'); }
-    return true;
+  const infoOk = () => nameI.value.trim() && phoneI.value.replace(/\D/g, '').length >= 6;
+  const refresh = () => {
+    document.getElementById('st1').classList.toggle('done', !!infoOk());
+    document.getElementById('st2').classList.toggle('done', ready);
+    document.getElementById('st3').classList.toggle('done', sent);
+    sbtn.disabled = !(ready && infoOk()) || sent;
   };
+  [nameI, ccI, phoneI].forEach(el => el.addEventListener('input', refresh));
 
   const send = async text => {
-    if (busy || !text.trim()) return;
-    if (turns >= MAX_TURNS) { add('ai', 'وصلت للحد الأقصى من التعديلات في هالجلسة. أرسل التصميم لنا وبنكمل معك على الواتساب 🤍'); return; }
+    if (busy || !text.trim() || sent) return;
+    if (turns >= MAX_TURNS) { add('ai', 'وصلت للحد الأقصى من التعديلات هنا. اضغط «أرسل طلبي» ونكمل معك على الواتساب 🤍'); return; }
     busy = true; go.disabled = true; turns++;
     document.getElementById('sugg').hidden = true;
     add('me', text.trim());
     history.push({ role: 'user', content: text.trim() });
     q.value = '';
-    const wait = add('ai wait', 'جاري التصميم… (ياخذ تقريباً نص دقيقة)');
+    const wait = add('ai wait', 'لحظات، جاري التصميم… (ياخذ تقريباً نص دقيقة)');
     try {
-      const r = await fetch('/api/design', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: history }) });
+      const r = await fetch('/api/design', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session, messages: history }) });
       const j = await r.json().catch(() => ({}));
       wait.remove();
       if (!r.ok) {
         history.pop(); turns--;
-        add('ai', r.status === 429 ? 'شوي شوي 🙏 انتظر دقيقة وجرب مرة ثانية.' : r.status === 503 ? 'خدمة التصميم الذكي مب مفعّلة الحين. تقدر تطلب عن طريق النموذج تحت أو الواتساب.' : 'صار خطأ بسيط، جرب مرة ثانية.');
+        add('ai', r.status === 429 ? 'شوي شوي 🙏 انتظر دقيقة وجرب مرة ثانية.' : r.status === 503 ? 'خدمة التصميم الذكي مب مفعّلة الحين. تقدر تطلب عن طريق الواتساب.' : 'صار خطأ بسيط، جرب مرة ثانية.');
       } else {
-        history.push({ role: 'assistant', content: j.raw || j.reply || '' });
+        history.push({ role: 'assistant', content: j.reply || '…' });
         if (j.reply) add('ai', j.reply);
-        if (j.svg && showSvg(j.svg)) { lastSvg = frame.innerHTML; sendbox.hidden = false; }
+        if (j.ready) { ready = true; if (!infoOk()) add('ai', 'لا تنسى تعبي اسمك ورقم الواتساب عشان نقدر نتواصل معك 🤍'); }
+        refresh();
       }
     } catch {
       wait.remove(); history.pop(); turns--;
       add('ai', 'ما قدرت أتصل، تأكد من الإنترنت وجرب مرة ثانية.');
     }
-    busy = false; go.disabled = false; q.focus();
+    busy = false; go.disabled = false;
   };
 
   ask.addEventListener('submit', e => { e.preventDefault(); send(q.value); });
   q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(q.value); } });
   document.querySelectorAll('#sugg button').forEach(b => b.addEventListener('click', () => send(b.textContent)));
 
-  document.getElementById('submitDesign').addEventListener('click', async () => {
-    const name = document.getElementById('cname').value.trim();
-    const phone = document.getElementById('cphone').value.trim();
-    if (!lastSvg) return;
-    if (!name || phone.replace(/\D/g, '').length < 8) { sstatus.textContent = 'اكتب اسمك ورقم واتساب صحيح عشان نتواصل معك.'; return; }
-    const btn = document.getElementById('submitDesign'); btn.disabled = true;
-    sstatus.textContent = 'جاري الإرسال…';
+  sbtn.addEventListener('click', async () => {
+    if (!ready || !infoOk() || sent) return;
+    sbtn.disabled = true;
+    sstatus.textContent = 'جاري إرسال طلبك…';
     const details = history.filter(m => m.role === 'user').map(m => '• ' + m.content).join('\n');
     try {
-      const r = await fetch('/api/submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ svg: lastSvg, details }) });
-      const j = await r.json();
-      if (!r.ok || !j.id) throw 0;
-      const review = location.origin + '/review.html?id=' + j.id;
-      const body = new URLSearchParams({ 'form-name': 'design-request', 'bot-field': '', subject: 'طلب تصميم جديد من موقع BYB.DES', name, phone, details, review });
-      const f = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
-      if (!f.ok) throw 0;
-      sstatus.textContent = 'وصلنا تصميمك ✅ بنراجعه ونتواصل معك على الواتساب قريب.';
-      add('ai', 'تم إرسال التصميم لـ BYB.DES 🤍 بيتواصلون معك على الواتساب.');
+      const r = await fetch('/api/submit', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ session, name: nameI.value.trim(), cc: ccI.value, phone: phoneI.value, details }) });
+      if (!r.ok) throw 0;
+      sent = true; refresh();
+      sstatus.textContent = 'وصلنا طلبك ✅ بنتواصل معك على الواتساب قريب.';
+      add('ai', 'تم إرسال طلبك لـ BYB.DES 🤍 بيتواصلون معك على الواتساب على رقمك ' + ccI.value + ' ' + phoneI.value.replace(/\D/g, '') + '.');
+      q.disabled = true; go.disabled = true;
     } catch {
-      btn.disabled = false;
+      sbtn.disabled = false;
       sstatus.textContent = 'ما انرسل، جرب مرة ثانية أو راسلنا على الواتساب.';
     }
   });
+  refresh();
 }
 </script>
 </body>

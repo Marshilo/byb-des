@@ -1,3 +1,7 @@
 [build]
   publish = "public"
   functions = "netlify/functions"
+
+[functions]
+  external_node_modules = ["@resvg/resvg-js"]
+  included_files = ["fonts/**"]
