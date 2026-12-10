@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BYB.DES — بطاقات الدعوة والتهنئة</title>
-<meta name="claude:search" content="موقع متجر BYB.DES لتصميم بطاقات الدعوة والتهنئة الرقمية بأسلوب هادئ وفخم بألوان البيج والرمادي والخط العربي. يتصفح الزائر معرض تصاميم عقد القران والتخرج والمولود والسلامة، ويكبّر أي بطاقة، ويطلب تصميماً مثلها أو تصميماً خاصاً عبر واتساب برسالة جاهزة. يشبه صفحة معرض أعمال مصمم أو كتالوج دعوات.">
+<meta name="claude:search" content="موقع متجر BYB.DES لتصميم بطاقات الدعوة والتهنئة الرقمية بأسلوب هادئ وفخم بألوان البيج والرمادي والخط العربي. يتصفح الزائر معرض تصاميم عقد القران والتخرج والمولود والسلامة، ويكبّر أي بطاقة، ويصمم بطاقته مع مصمم ذكي يرسل الطلب للمتجر. يشبه صفحة معرض أعمال مصمم أو كتالوج دعوات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -34,17 +34,20 @@ a{color:inherit;text-decoration:none}
 <style>
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-block:22px}
 .logo{font-size:17px;font-weight:500;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px}
+.ig{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--taupe);border:1px solid var(--line);background:#fff8;transition:color .2s,background .2s,border-color .2s}
+.ig:hover{color:#fff;background:var(--taupe);border-color:var(--taupe)}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:26px;font-weight:400}
 nav a:not(.btn):hover{color:var(--soft)}
 @media(max-width:640px){nav a:not(.btn){display:none}}
 </style>
 <header><div class="wrap">
-  <a class="logo lat" href="#top">BYB.DES</a>
+  <div class="brand"><a class="logo lat" href="#top">BYB.DES</a><a class="ig" href="https://www.instagram.com/byb.des/" target="_blank" rel="noopener" aria-label="حساب BYB.DES على انستقرام"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a></div>
   <nav>
     <a href="#gallery">التصاميم</a>
-    <a href="#ai">صمّم مع BYB DES الذكي</a>
     <a href="#how">طريقة الطلب</a>
-    <a class="btn main wa" data-msg="السلام عليكم، أبي أطلب تصميم بطاقة" href="#">اطلب الآن</a>
+    <a href="#ai">صمّم مع BYB DES الذكي</a>
+    <a class="btn main" href="#ai">اطلب الآن</a>
   </nav>
 </div></header>
 
@@ -76,7 +79,7 @@ nav a:not(.btn):hover{color:var(--soft)}
     <p>عقد قران، تخرج، مولود، وسلامة… نصمم لكم بطاقة رقمية بمقاس الستوري، بأسمائكم وتفاصيل مناسبتكم وبخط عربي يليق فيها.</p>
     <div class="acts">
       <a class="btn main" href="#gallery">شوف التصاميم</a>
-      <a class="btn ghost wa" data-msg="السلام عليكم، أبي أطلب تصميم بطاقة" href="#">اطلب عبر واتساب</a>
+      <a class="btn ghost" href="#ai">صمّم بطاقتك الحين</a>
     </div>
   </div>
   <div class="fan">
@@ -107,10 +110,18 @@ nav a:not(.btn):hover{color:var(--soft)}
 <section id="gallery" class="band"><div class="wrap">
   <div class="head">
     <h2 class="cal">من تصاميمنا</h2>
-    <p>اضغط على أي بطاقة عشان تكبّرها، واطلب تصميماً مثلها بأسمائك.</p>
+    <p>اضغط على أي بطاقة عشان تكبّرها، وصمّم مثلها بأسمائك مع مصممنا الذكي.</p>
   </div>
   <div class="cats" id="cats"></div>
 </div></section>
+<section class="wrap">
+  <div class="cta">
+    <h2 class="cal">عندك مناسبة قريبة؟</h2>
+    <p>جرّب مصممنا الذكي الحين، وأوعدك ما راح تندم 🤍<br>دقيقتين سوالف، ونجهّز لك بطاقة تليق بفرحتك.</p>
+    <a class="btn" href="#ai">جرّب الحين</a>
+  </div>
+</section>
+
 
 <style>
 dialog{border:0;padding:0;background:transparent;max-width:min(92vw,440px);max-height:92vh}
@@ -123,10 +134,19 @@ dialog img{display:block;width:100%;max-height:82vh;object-fit:contain;border-ra
 <dialog id="dlg" aria-label="عرض التصميم">
   <img id="dlgImg" src="" alt="">
   <div class="dlg-bar">
-    <a class="btn main" id="dlgWa" href="#" target="_blank" rel="noopener">اطلب مثل هذا التصميم</a>
+    <a class="btn main" id="dlgWa" href="#ai">صمّم مثل هذا التصميم</a>
     <button class="btn close" type="button" id="dlgClose">إغلاق</button>
   </div>
 </dialog>
+
+<section id="how" class="band"><div class="wrap">
+  <h2 class="cal">طريقة الطلب</h2>
+  <div class="steps">
+    <div class="step"><b>١</b><h3>سولف مع الذكي</h3><p>قول له المناسبة والأسماء والتاريخ واللون اللي تحبه، ويختار لك التصميم المناسب من تصاميمنا.</p></div>
+    <div class="step"><b>٢</b><h3>عبّ بياناتك</h3><p>اسمك ورقمك، واضغط «أرسل طلبي» لما يعجبك الكلام.</p></div>
+    <div class="step"><b>٣</b><h3>استلم بطاقتك</h3><p>نراجع تصميمك بنفسنا ونضيف لمستنا، ونتواصل معك ونسلمك بطاقتك جاهزة للنشر.</p></div>
+  </div>
+</div></section>
 
 <style>
 .ai{padding-block:clamp(56px,7vw,96px)}
@@ -167,7 +187,7 @@ dialog img{display:block;width:100%;max-height:82vh;object-fit:contain;border-ra
 <section id="ai" class="wrap ai">
   <div class="head">
     <h2 class="cal">صمّم بطاقتك مع BYB DES الذكي</h2>
-    <p>سولف مع مصممنا الذكي عن بطاقتك، وبعدها عبّ بياناتك تحت. التصميم يوصلنا مباشرة، ونتواصل معك على الواتساب نتفق على التفاصيل والسعر.</p>
+    <p>سولف مع مصممنا الذكي عن بطاقتك، وبعدها عبّ بياناتك تحت. التصميم يوصلنا مباشرة، ونتواصل معك نتفق على التفاصيل والسعر.</p>
   </div>
   <div class="aiw">
     <div class="chat">
@@ -231,14 +251,7 @@ dialog img{display:block;width:100%;max-height:82vh;object-fit:contain;border-ra
 .step p{margin:0;color:var(--taupe)}
 @media(max-width:600px){.step{border:0;border-top:1px solid var(--line);padding:22px 0}.step:first-child{border:0}}
 </style>
-<section id="how" class="band"><div class="wrap">
-  <h2 class="cal">طريقة الطلب</h2>
-  <div class="steps">
-    <div class="step"><b>١</b><h3>اختر الفكرة</h3><p>من تصاميمنا، أو اطلب تصميماً جديداً من الصفر.</p></div>
-    <div class="step"><b>٢</b><h3>أرسل التفاصيل</h3><p>الأسماء والتاريخ والمكان والطابع اللي تحبه.</p></div>
-    <div class="step"><b>٣</b><h3>راجع واستلم</h3><p>نرسل لك المسودة، ونعدّل لين تعجبك، وتستلم بطاقتك جاهزة للنشر.</p></div>
-  </div>
-</div></section>
+
 
 <style>
 .cta{margin-block:clamp(56px,7vw,96px) 40px;background:var(--deep) linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.16) 50%,rgba(255,255,255,0) 70%);color:#fff;border-radius:22px;padding:clamp(36px,5vw,64px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -246,19 +259,12 @@ dialog img{display:block;width:100%;max-height:82vh;object-fit:contain;border-ra
 .cta p{margin:0;color:#EFE9E3}
 .cta .btn{background:#fff;color:var(--ink);margin-top:6px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-block:10px 40px;color:var(--soft);font-size:14px}
-footer a{border-bottom:1px solid var(--line)}
+
 </style>
-<section class="wrap">
-  <div class="cta">
-    <h2 class="cal">عندك مناسبة قريبة؟</h2>
-    <p>كلّمنا على واتساب، ونجهّز لك بطاقة تليق بفرحتك.</p>
-    <a class="btn wa" data-msg="السلام عليكم، عندي مناسبة وأبي بطاقة" href="#">راسلنا على واتساب</a>
-  </div>
-</section>
+
 <footer><div class="wrap">
   <span class="lat">© BYB.DES</span>
-  <a class="lat" href="https://www.instagram.com/byb.des/" target="_blank" rel="noopener">@byb.des</a>
-  <span id="phoneTxt" dir="ltr"></span>
+  <a class="ig" href="https://www.instagram.com/byb.des/" target="_blank" rel="noopener" aria-label="حساب BYB.DES على انستقرام"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
 </div></footer>
 
 <script>
@@ -266,7 +272,6 @@ footer a{border-bottom:1px solid var(--line)}
   const PHONE = '971564947345';
   const wa = t => 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(t);
 
-  document.getElementById('phoneTxt').textContent = '+' + PHONE;
   document.querySelectorAll('.wa').forEach(a => { a.href = wa(a.dataset.msg); a.target = '_blank'; a.rel = 'noopener'; });
 
   const cats = [
@@ -283,7 +288,7 @@ footer a{border-bottom:1px solid var(--line)}
         ${c.items.length > 1 ? `<span class="dots" aria-hidden="true">${c.items.map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</span>` : ''}
       </button>
       <h3>${c.name}</h3>
-      <a class="btn ghost" target="_blank" rel="noopener" href="${wa('السلام عليكم، أبي تصميم ' + c.name)}">اطلب ${c.name === 'أخرى' ? 'تصميماً' : c.name}</a>
+      <a class="btn ghost" href="#ai" data-ask="${c.name === 'أخرى' ? 'أبا بطاقة سلامة' : 'أبا بطاقة ' + c.name}">اطلب ${c.name === 'أخرى' ? 'تصميماً' : c.name}</a>
     </div>`).join('');
   const idx = cats.map(() => 0);
   const show = (ci, k) => {
@@ -300,11 +305,18 @@ footer a{border-bottom:1px solid var(--line)}
     const b = e.target.closest('.show'); if (!b) return;
     const c = cats[+b.dataset.c], [f, alt] = c.items[idx[+b.dataset.c]];
     dImg.src = 'img/' + f + '.webp'; dImg.alt = alt;
-    dWa.href = wa('السلام عليكم، أبي تصميم ' + c.name + ' مثل التصميم: ' + f);
+    dWa.dataset.ask = c.name === 'أخرى' ? 'أبا بطاقة سلامة' : 'أبا بطاقة ' + c.name;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   });
   document.getElementById('dlgClose').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  // أزرار «اطلب» تنزل للمصمم الذكي وتكتب له بداية الطلب
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-ask]'); if (!a) return;
+    if (dlg.open) dlg.close();
+    const q = document.getElementById('q');
+    if (q && !q.value.trim()) { q.value = a.dataset.ask + '، '; setTimeout(() => q.focus({ preventScroll: true }), 600); }
+  });
 
 
 }
@@ -348,7 +360,7 @@ footer a{border-bottom:1px solid var(--line)}
       wait.remove();
       if (!r.ok) {
         history.pop(); turns--;
-        add('ai', r.status === 429 ? 'شوي شوي 🙏 انتظر دقيقة وجرب مرة ثانية.' : r.status === 503 ? 'خدمة التصميم الذكي مب مفعّلة الحين. تقدر تطلب عن طريق الواتساب.' : 'صار خطأ بسيط، جرب مرة ثانية.');
+        add('ai', r.status === 429 ? 'شوي شوي 🙏 انتظر دقيقة وجرب مرة ثانية.' : r.status === 503 ? 'خدمة التصميم الذكي مب متوفرة الحين، جرب بعد شوي 🙏' : 'صار خطأ بسيط، جرب مرة ثانية.');
       } else {
         history.push({ role: 'assistant', content: j.reply || '…' });
         if (j.reply) add('ai', j.reply);
@@ -410,7 +422,7 @@ footer a{border-bottom:1px solid var(--line)}
       q.disabled = true; go.disabled = true;
     } catch {
       sbtn.disabled = false;
-      sstatus.textContent = 'ما انرسل، جرب مرة ثانية أو راسلنا على الواتساب.';
+      sstatus.textContent = 'ما انرسل، جرب مرة ثانية.';
     }
   });
   refresh();
