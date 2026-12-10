@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BYB.DES — بطاقات الدعوة والتهنئة</title>
+<meta name="claude:search" content="موقع متجر BYB.DES لتصميم بطاقات الدعوة والتهنئة الرقمية بأسلوب هادئ وفخم بألوان البيج والرمادي والخط العربي. يتصفح الزائر معرض تصاميم عقد القران والتخرج والمولود والسلامة، ويكبّر أي بطاقة، ويطلب تصميماً مثلها أو تصميماً خاصاً عبر واتساب برسالة جاهزة. يشبه صفحة معرض أعمال مصمم أو كتالوج دعوات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, elegant, celebratory, like the shop's own cards
+   IDEA: a stack of story-size invitation cards on textured paper
+   PICTURE: the shop's real cards fanned in the hero, then a full gallery
+   COLOUR and TYPE: warm paper, taupe ink, one deep taupe band; Aref Ruqaa lettering, IBM Plex Sans Arabic light body, tracked Montserrat Latin
+   LAYOUT: centred, airy, kashida-stretched small lines like the cards */
+:root{color-scheme:light;--bg:#F4F1EC;--paper:#FBF9F6;--ink:#3B3632;--taupe:#6E6660;--soft:#8C827A;--line:#DED7CF;--deep:#7A6F66}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color:var(--ink);font:300 17px/1.8 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .37 0 0 0 0 .33 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.lat{font-family:'Montserrat',sans-serif;letter-spacing:.28em;text-transform:uppercase;direction:ltr;unicode-bidi:isolate}
+.cal{font-family:'Aref Ruqaa',serif;font-weight:700;line-height:1.2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border-radius:999px;font:500 16px 'IBM Plex Sans Arabic',sans-serif;border:0;cursor:pointer;transition:background .2s}
+.btn.main{background:var(--taupe);color:#fff}.btn.main:hover{background:var(--ink)}
+.btn.ghost{border:1px solid var(--taupe);color:var(--ink)}.btn.ghost:hover{background:var(--paper)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-block:22px}
+.logo{font-size:17px;font-weight:500;color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:26px;font-weight:400}
+nav a:not(.btn):hover{color:var(--soft)}
+@media(max-width:640px){nav a:not(.btn){display:none}}
+</style>
+<header><div class="wrap">
+  <a class="logo lat" href="#top">BYB.DES</a>
+  <nav>
+    <a href="#gallery">التصاميم</a>
+    <a href="#custom">اطلب تصميمك</a>
+    <a href="#how">طريقة الطلب</a>
+    <a class="btn main wa" data-msg="السلام عليكم، أبي أطلب تصميم بطاقة" href="#">اطلب الآن</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:30px 90px}
+.hero .txt{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.kash{color:var(--taupe);font-size:18px;margin:0}
+.hero h1{font-size:clamp(52px,7vw,88px);color:var(--taupe);text-shadow:0 2px 0 rgba(59,54,50,.08)}
+.hero .lat{font-size:13px;color:var(--taupe)}
+.hero p{max-width:440px;margin:0;color:var(--taupe)}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
+.ghostL{position:absolute;font-family:'Aref Ruqaa',serif;font-weight:700;color:var(--ink);opacity:.06;font-size:clamp(90px,14vw,190px);line-height:.9;pointer-events:none;user-select:none}
+.g1{top:-10px;right:-2vw}.g2{bottom:0;left:-2vw}
+.fan{position:relative;height:540px}
+.fan img{position:absolute;width:min(250px,46%);aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 24px 50px rgba(59,54,50,.18);transition:transform .4s}
+.f1{top:30px;right:4%;transform:rotate(-7deg)}
+.f2{top:0;left:4%;transform:rotate(6deg)}
+.f3{top:60px;left:28%;transform:rotate(-1deg);z-index:2}
+.fan:hover .f1{transform:rotate(-10deg) translateX(10px)}.fan:hover .f2{transform:rotate(9deg) translateX(-10px)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:10px}.fan{height:420px}.fan img{width:min(200px,44%)}}
+</style>
+<section id="top" class="wrap hero">
+  <span class="ghostL g1" aria-hidden="true">فرح</span>
+  <span class="ghostL g2" aria-hidden="true">بطاقة</span>
+  <div class="txt">
+    <p class="kash">تـصـامـيـم بـطـاقـات الـمـنـاسـبـات</p>
+    <h1 class="cal">بطاقات تحكي فرحتكم</h1>
+    <span class="lat">Invitations | Greetings</span>
+    <p>عقد قران، تخرج، مولود، وسلامة… نصمم لكم بطاقة رقمية بمقاس الستوري، بأسمائكم وتفاصيل مناسبتكم وبخط عربي يليق فيها.</p>
+    <div class="acts">
+      <a class="btn main" href="#gallery">شوف التصاميم</a>
+      <a class="btn ghost wa" data-msg="السلام عليكم، أبي أطلب تصميم بطاقة" href="#">اطلب عبر واتساب</a>
+    </div>
+  </div>
+  <div class="fan">
+    <img class="f1" src="img/qiran-sultan-laila.webp" alt="بطاقة عقد قران بخط عربي على خلفية كتان فاتحة">
+    <img class="f2" src="img/qiran-khaled-khawla.webp" alt="بطاقة عقد قران بشعار كوفي أبيض على خلفية ساتان بنية">
+    <img class="f3" src="img/grad-hoor.webp" alt="بطاقة دعوة تخرج بزهور اللافندر">
+  </div>
+</section>
+
+<style>
+.band{background:var(--paper);padding:clamp(56px,7vw,96px) 0;border-block:1px solid var(--line)}
+.head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:34px}
+.head h2{font-size:clamp(38px,5vw,56px);color:var(--taupe)}
+.head p{margin:0;color:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.tabs button{border:1px solid var(--line);background:transparent;color:var(--taupe);font:400 15px 'IBM Plex Sans Arabic',sans-serif;min-height:44px;padding:0 20px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--taupe);border-color:var(--taupe);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px}
+.card{display:flex;flex-direction:column;gap:10px}
+.card button.open{padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;box-shadow:0 12px 30px rgba(59,54,50,.12)}
+.card img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;transition:transform .4s}
+.card button.open:hover img{transform:scale(1.03)}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.meta span{font-size:14px;color:var(--soft)}
+.meta a{font-size:14px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--taupe);padding-block:10px 2px}
+</style>
+<section id="gallery" class="band"><div class="wrap">
+  <div class="head">
+    <h2 class="cal">من تصاميمنا</h2>
+    <p>اضغط على أي بطاقة عشان تكبّرها، واطلب تصميماً مثلها بأسمائك.</p>
+    <div class="tabs" role="group" aria-label="تصفية التصاميم">
+      <button type="button" data-f="all" aria-pressed="true">الكل</button>
+      <button type="button" data-f="qiran" aria-pressed="false">عقد قران</button>
+      <button type="button" data-f="grad" aria-pressed="false">تخرج</button>
+      <button type="button" data-f="other" aria-pressed="false">مولود وسلامة</button>
+    </div>
+  </div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<style>
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,440px);max-height:92vh}
+dialog::backdrop{background:rgba(40,36,33,.82)}
+dialog img{display:block;width:100%;max-height:82vh;object-fit:contain;border-radius:10px}
+.dlg-bar{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.dlg-bar .btn{min-height:44px;padding:0 20px;font-size:15px}
+.dlg-bar .close{background:rgba(255,255,255,.14);color:#fff}
+</style>
+<dialog id="dlg" aria-label="عرض التصميم">
+  <img id="dlgImg" src="" alt="">
+  <div class="dlg-bar">
+    <a class="btn main" id="dlgWa" href="#" target="_blank" rel="noopener">اطلب مثل هذا التصميم</a>
+    <button class="btn close" type="button" id="dlgClose">إغلاق</button>
+  </div>
+</dialog>
+
+<style>
+.custom{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start;padding-block:clamp(56px,7vw,96px)}
+.custom h2{font-size:clamp(38px,5vw,54px);color:var(--taupe);margin-bottom:14px}
+.custom>div>p{color:var(--taupe);margin:0 0 10px}
+form{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px;color:var(--taupe)}
+.full{grid-column:1/-1}
+input,select,textarea{font:400 16px 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;min-height:0;margin:0}
+.chip span{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;font-weight:400;color:var(--ink)}
+.chip i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.chip input:checked+span{border-color:var(--taupe);background:#fff;box-shadow:inset 0 0 0 1px var(--taupe)}
+.chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.note{font-size:14px;color:var(--soft);margin:0}
+@media(max-width:800px){.custom{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:20px}}
+</style>
+<section id="custom" class="wrap custom">
+  <div>
+    <h2 class="cal">اطلب تصميمك الخاص</h2>
+    <p>عبّ التفاصيل، ونصمم لك بطاقة جديدة على ذوقك. لما تضغط «أرسل الطلب» تنفتح محادثة واتساب فيها كل التفاصيل جاهزة.</p>
+    <p class="note">ما يُرسل شي إلا لما تضغط إرسال داخل واتساب.</p>
+  </div>
+  <form id="f" novalidate>
+    <label>نوع المناسبة
+      <select id="occ"><option>عقد قران</option><option>زفاف</option><option>تخرج</option><option>مولود</option><option>سلامة</option><option>مناسبة أخرى</option></select>
+    </label>
+    <label>الاسم أو الأسماء
+      <input id="names" placeholder="مثال: أحمد و آمنة" autocomplete="off">
+    </label>
+    <label>الاسم بالإنجليزي (اختياري)
+      <input id="en" placeholder="AHMED | AMNA" autocomplete="off" dir="ltr">
+    </label>
+    <label>التاريخ
+      <input id="date" placeholder="مثال: 13.09.2026" autocomplete="off">
+    </label>
+    <label class="full">المكان والوقت (لو دعوة)
+      <input id="place" placeholder="اسم الصالة، الساعة…" autocomplete="off">
+    </label>
+    <div class="full">
+      <span style="font-weight:500;font-size:15px;color:var(--taupe)">الطابع اللي تحبه</span>
+      <div class="chips" id="moods"></div>
+    </div>
+    <label class="full">عبارة أو دعاء أو أي ملاحظة
+      <textarea id="notes" placeholder="مثال: اللهم بارك لهما وبارك عليهما…"></textarea>
+    </label>
+    <div class="full"><a class="btn main" id="send" href="#" target="_blank" rel="noopener">أرسل الطلب عبر واتساب</a></div>
+  </form>
+</section>
+
+<style>
+#how{padding:clamp(56px,7vw,96px) 0}
+#how h2{font-size:clamp(38px,5vw,54px);color:var(--taupe);text-align:center;margin-bottom:36px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0}
+.step{padding:10px 30px;text-align:center;border-inline-start:1px solid var(--line)}
+.step:first-child{border:0}
+.step b{display:block;font-family:'Aref Ruqaa',serif;font-size:46px;color:var(--soft);line-height:1.1}
+.step h3{font-size:20px;font-weight:500;margin:6px 0}
+.step p{margin:0;color:var(--taupe)}
+@media(max-width:600px){.step{border:0;border-top:1px solid var(--line);padding:22px 0}.step:first-child{border:0}}
+</style>
+<section id="how" class="band"><div class="wrap">
+  <h2 class="cal">طريقة الطلب</h2>
+  <div class="steps">
+    <div class="step"><b>١</b><h3>اختر الفكرة</h3><p>من تصاميمنا، أو اطلب تصميماً جديداً من الصفر.</p></div>
+    <div class="step"><b>٢</b><h3>أرسل التفاصيل</h3><p>الأسماء والتاريخ والمكان والطابع اللي تحبه.</p></div>
+    <div class="step"><b>٣</b><h3>راجع واستلم</h3><p>نرسل لك المسودة، ونعدّل لين تعجبك، وتستلم بطاقتك جاهزة للنشر.</p></div>
+  </div>
+</div></section>
+
+<style>
+.cta{margin-block:clamp(56px,7vw,96px) 40px;background:var(--deep) linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.16) 50%,rgba(255,255,255,0) 70%);color:#fff;border-radius:22px;padding:clamp(36px,5vw,64px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.cta h2{font-size:clamp(34px,4.5vw,50px)}
+.cta p{margin:0;color:#EFE9E3}
+.cta .btn{background:#fff;color:var(--ink);margin-top:6px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-block:10px 40px;color:var(--soft);font-size:14px}
+footer a{border-bottom:1px solid var(--line)}
+</style>
+<section class="wrap">
+  <div class="cta">
+    <h2 class="cal">عندك مناسبة قريبة؟</h2>
+    <p>كلّمنا على واتساب، ونجهّز لك بطاقة تليق بفرحتك.</p>
+    <a class="btn wa" data-msg="السلام عليكم، عندي مناسبة وأبي بطاقة" href="#">راسلنا على واتساب</a>
+  </div>
+</section>
+<footer><div class="wrap">
+  <span class="lat">© BYB.DES</span>
+  <a class="lat" href="https://www.instagram.com/byb.des/" target="_blank" rel="noopener">@byb.des</a>
+  <span id="phoneTxt" dir="ltr"></span>
+</div></footer>
+
+<script>
+{
+  const PHONE = '971564947345';
+  const wa = t => 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(t);
+
+  document.getElementById('phoneTxt').textContent = '+' + PHONE;
+  document.querySelectorAll('.wa').forEach(a => { a.href = wa(a.dataset.msg); a.target = '_blank'; a.rel = 'noopener'; });
+
+  const designs = [
+    { f:'qiran', file:'qiran-sultan-laila', label:'عقد قران', alt:'بطاقة عقد قران بخط عربي رمادي على خلفية كتان' },
+    { f:'grad', file:'grad-hoor', label:'دعوة تخرج', alt:'دعوة تخرج بزهور اللافندر وتفاصيل الحفل' },
+    { f:'qiran', file:'qiran-khaled-khawla', label:'عقد قران', alt:'بطاقة عقد قران بشعار كوفي على خلفية ساتان' },
+    { f:'grad', file:'grad-alyaa', label:'دعوة تخرج ماجستير', alt:'دعوة تخرج ماجستير بقوس عنابي وزهور حمراء' },
+    { f:'other', file:'baby-khaled', label:'مولود', alt:'بطاقة مولود بخلفية سماء ونهر وحيوانات مرسومة' },
+    { f:'grad', file:'grad-maryam', label:'تخرج ثانوية', alt:'بطاقة تخرج بخط عربي ممدود وقبعات تخرج معلقة' },
+    { f:'qiran', file:'qiran-ahmed-amna', label:'عقد قران', alt:'بطاقة عقد قران بخط عربي رمادي فاتح وظلال' },
+    { f:'grad', file:'grad-military', label:'تخرج عسكري', alt:'دعوة تخرج عسكري برسم خريج بالزي العسكري' },
+    { f:'grad', file:'grad-wadha', label:'تخرج جامعي', alt:'بطاقة تخرج جامعي برسم خريجة أمام مبنى الجامعة' },
+    { f:'other', file:'salama-afra', label:'سلامة', alt:'بطاقة سلامة بعودة من رحلة علاج مع رسم غزال وطائرة' }
+  ];
+
+  const gal = document.getElementById('gal');
+  const dlg = document.getElementById('dlg'), dImg = document.getElementById('dlgImg'), dWa = document.getElementById('dlgWa');
+  const render = f => {
+    gal.innerHTML = designs.map((d, i) => (f === 'all' || d.f === f) ? `
+      <div class="card">
+        <button class="open" type="button" data-i="${i}" aria-label="تكبير: ${d.alt}"><img src="img/${d.file}.webp" alt="${d.alt}" loading="lazy" width="720" height="1280"></button>
+        <div class="meta"><span>${d.label}</span><a href="${wa('السلام عليكم، أبي تصميم ' + d.label + ' مثل التصميم: ' + d.file)}" target="_blank" rel="noopener">اطلب مثله</a></div>
+      </div>` : '').join('');
+  };
+  gal.addEventListener('click', e => {
+    const b = e.target.closest('button.open'); if (!b) return;
+    const d = designs[+b.dataset.i];
+    dImg.src = 'img/' + d.file + '.webp'; dImg.alt = d.alt;
+    dWa.href = wa('السلام عليكم، أبي تصميم ' + d.label + ' مثل التصميم: ' + d.file);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  });
+  document.getElementById('dlgClose').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  const tabs = document.querySelectorAll('.tabs button');
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    render(b.dataset.f);
+  }));
+  render('all');
+
+  const moods = [['هادي (بيج ورمادي)','#D9D2C8'],['أبيض ناعم','#F7F6F3'],['ساتان بني','#7A6F66'],['ورود وألوان مائية','#B9A6D6'],['عنابي','#6E1A1A'],['أخضر زيتي','#5E6B57']];
+  document.getElementById('moods').innerHTML = moods.map(([n, h], i) =>
+    `<label class="chip"><input type="radio" name="mood" value="${n}"${i === 0 ? ' checked' : ''}><span><i style="background:${h}"></i>${n}</span></label>`).join('');
+
+  const val = id => document.getElementById(id).value.trim();
+  const send = document.getElementById('send');
+  const build = () => {
+    const mood = document.querySelector('#moods input:checked');
+    const L = ['السلام عليكم، أبي تصميم بطاقة خاصة:', '• المناسبة: ' + val('occ')];
+    if (val('names')) L.push('• الاسم: ' + val('names'));
+    if (val('en')) L.push('• بالإنجليزي: ' + val('en'));
+    if (val('date')) L.push('• التاريخ: ' + val('date'));
+    if (val('place')) L.push('• المكان والوقت: ' + val('place'));
+    if (mood) L.push('• الطابع: ' + mood.value);
+    if (val('notes')) L.push('• ملاحظات: ' + val('notes'));
+    send.href = wa(L.join('\n'));
+  };
+  const form = document.getElementById('f');
+  form.addEventListener('input', build);
+  form.addEventListener('change', build);
+  form.addEventListener('submit', e => e.preventDefault());
+  build();
+}
+</script>
+</body>
+</html>
