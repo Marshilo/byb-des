@@ -308,7 +308,10 @@ footer a{border-bottom:1px solid var(--line)}
     { f:'qiran', file:'qiran-ahmed-amna', label:'عقد قران', alt:'بطاقة عقد قران بخط عربي رمادي فاتح وظلال' },
     { f:'grad', file:'grad-military', label:'تخرج عسكري', alt:'دعوة تخرج عسكري برسم خريج بالزي العسكري' },
     { f:'grad', file:'grad-wadha', label:'تخرج جامعي', alt:'بطاقة تخرج جامعي برسم خريجة أمام مبنى الجامعة' },
-    { f:'other', file:'salama-afra', label:'سلامة', alt:'بطاقة سلامة بعودة من رحلة علاج مع رسم غزال وطائرة' }
+    { f:'other', file:'salama-afra', label:'سلامة', alt:'بطاقة سلامة بعودة من رحلة علاج مع رسم غزال وطائرة' },
+    { f:'other', file:'baby-wadeema', label:'مولودة', alt:'بطاقة مولودة على خلفية عنابية مع ورود بخط أبيض واسم مفرّغ' },
+    { f:'other', file:'baby-khalifa', label:'طلوع مولود', alt:'بطاقة طلوع مولود على خلفية خضراء مع خطوط بيضاء متموجة', sq:true },
+    { f:'other', file:'baby-fouz', label:'مولودة', alt:'بطاقة مولودة باسم وردي وفراشات وزهور مائية', sq:true }
   ];
 
   const gal = document.getElementById('gal');
@@ -316,7 +319,7 @@ footer a{border-bottom:1px solid var(--line)}
   const render = f => {
     gal.innerHTML = designs.map((d, i) => (f === 'all' || d.f === f) ? `
       <div class="card">
-        <button class="open" type="button" data-i="${i}" aria-label="تكبير: ${d.alt}"><img src="img/${d.file}.webp" alt="${d.alt}" loading="lazy" width="720" height="1280"></button>
+        <button class="open" type="button" data-i="${i}" aria-label="تكبير: ${d.alt}"><img src="img/${d.file}.webp" alt="${d.alt}" loading="lazy" width="720" height="${d.sq ? 720 : 1280}"${d.sq ? ' style="aspect-ratio:1/1"' : ''}></button>
         <div class="meta"><span>${d.label}</span><a href="${wa('السلام عليكم، أبي تصميم ' + d.label + ' مثل التصميم: ' + d.file)}" target="_blank" rel="noopener">اطلب مثله</a></div>
       </div>` : '').join('');
   };

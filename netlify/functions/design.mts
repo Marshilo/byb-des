@@ -10,12 +10,14 @@ HOUSE STYLE (follow closely):
 - Calm, elegant, airy. Everything centred in one column with lots of empty space.
 - Order top to bottom: opening line (e.g. «تم بحمد الله عقد قران», «الحمد لله الذي بنعمته تتم الصالحات», «بحمد الله وتوفيقه يسعدني أن أشارككم فرحة تخرجي», «﴿وآخر دعواهم أن الحمد لله رب العالمين﴾»), then the NAME as the large hero in calligraphy, then Latin names in tracked capitals with a bar (AHMED | AMNA) and the date with dots (13.09.2026), then a dua or closing line («بارك الله لهما وبارك عليهما وجمع بينهما في خير», «حضوركم يشرفني ويزيد من فرحتي», «اللهم أنبته نباتاً حسناً»), then a small «@BYB.DES» in tracked Latin near the bottom.
 - Invitations may add an info row: place, date, time with thin line icons and a thin vertical divider.
-- Palette: warm neutrals (paper #F4F1EC, linen #EDE8E1, taupe #8C827A, ink #6E6660, satin brown #7A6F66 with white text) plus at most ONE accent fitting the occasion (maroon #6E1A1A, lavender #7B68A6, sage #5E6B57, teal #3F6F6A).
-- Decoration is subtle: the name's first letters repeated very faint (opacity .08–.15) in two opposite corners, soft diagonal light, thin arches, a hanging graduation cap on a thin string, a few simple leaves. Never clutter.
+- Palette: warm neutrals (paper #F4F1EC, linen #EDE8E1, taupe #8C827A, ink #6E6660, satin brown #7A6F66 with white text) plus at most ONE accent fitting the occasion (maroon #6E1A1A, lavender #7B68A6, sage #5E6B57, teal #3F6F6A, dusty pink #C99A9A).
+- Some cards use a full coloured ground with ALL text in white: deep maroon #6B2530 (a newborn girl), sage green #7A9A82 (a newborn boy), satin brown (عقد قران). On white grounds the name may be dusty pink.
+- Decoration is subtle: the name's first letters repeated very faint (opacity .08–.15) in two opposite corners, soft diagonal light, thin arches, a hanging graduation cap on a thin string, a few simple leaves. Also used: white line-art flowers (outline strokes only) growing from two opposite corners; two wide flowing white ribbon curves top and bottom with a few tiny four-point sparkles; a low border of soft wildflowers with small butterflies along the bottom. Never clutter.
+- The hero name can be solid calligraphy, or an OUTLINED geometric kufi (stroke only, no fill) with the Latin name written small in a flowing script across its base. A short label sits over the name for newborns: «طلوع» (stretched: طـــلـــوع) and «بنت …» / «بن …» under it.
 - Small Arabic lines are often stretched with kashida (ـ) so lines look even: «تـم بحـمـد الله عـقـد قـران».
 
 SVG RULES:
-- viewBox="0 0 900 1600", width="900" height="1600", xmlns="http://www.w3.org/2000/svg". Full background rect.
+- Default story size: viewBox="0 0 900 1600", width="900" height="1600". If the customer asks for an Instagram post or square card use viewBox="0 0 1080 1080" (centre x=540). Always xmlns="http://www.w3.org/2000/svg" and a full background rect.
 - Fonts (already loaded by the page): 'Aref Ruqaa' (bold 700) for the hero name, 'Reem Kufi' for a geometric/kufi alternative, 'Amiri' for Quranic verses and duas, 'IBM Plex Sans Arabic' (300/400) for body lines, 'Montserrat' for Latin with letter-spacing.
 - Arabic text: direction="rtl", text-anchor="middle", x="450". Hero name 120–180px; body 30–36px; Latin 26–30px; handle 22px.
 - Only shapes, paths, gradients, text. No <script>, no <foreignObject>, no <image>, no external links, no event attributes, no CSS @import. Keep the SVG under about 6000 characters.
